@@ -1,0 +1,36 @@
+breast-fat|Adipose tissue of breast|Tecido adiposo da mama|Corpus adiposum mammae|pele|1||#e6c568|Forma a maior parte do volume da mama e envolve a glândula. A proporção entre gordura e glândula muda com a idade e com os hormônios.
+areola-of-breast|Areola of breast|Aréola da mama|Areola mammae|pele|0||#b8705c|Pele mais escura ao redor da papila mamária. Contém glândulas que lubrificam a região na amamentação.
+areolar-tubercles|Areolar tubercles|Tubérculos areolares|Tubercula areolae|pele|0||#c27f6a|Pequenas elevações na aréola, onde se abrem as glândulas areolares. Ficam mais visíveis na gestação.
+nipple-of-breast|Nipple|Papila mamária|Papilla mammaria|pele|0||#a95c4b|Saliência no centro da aréola, onde se abrem os ductos lactíferos. É muito inervada; costuma receber fibras do nível T4.
+mammary-lobes|Mammary lobes|Lobos da glândula mamária|Lobi glandulae mammariae|orgao|2||#e0a08f|De 15 a 20 partes da glândula, formadas por lóbulos que produzem o leite. Cada lobo tem seu ducto.
+lactiferous-ducts|Lactiferous ducts|Ductos lactíferos|Ductus lactiferi|orgao|2||#f0d6b8|Levam o leite dos lobos até a papila mamária. É no revestimento dos ductos que começa a maioria dos cânceres de mama.
+lactiferous-sinuses|Lactiferous sinuses|Seios lactíferos|Sinus lactiferi|orgao|2||#f4e3c4|Trecho dos ductos logo abaixo da aréola. No modelo aparecem dilatados; em exames, essa dilatação nem sempre é vista.
+suspensory-ligaments-of-breast|Suspensory ligaments of breast|Ligamentos suspensores da mama|Ligamenta suspensoria mammaria|fascia|2||#dcd2bd|Faixas de tecido conjuntivo que ligam a pele à fáscia do peitoral e sustentam a mama. Quando um tumor as repuxa, a pele pode afundar.
+ovary|Ovary|Ovário|Ovarium|orgao|6||#e7c9b0|Glândula par ao lado do útero. Amadurece e libera os ovócitos e produz estrogênio e progesterona.
+uterine-tube|*|Tuba uterina|Tuba uterina|orgao|6||#d98a86|Tubo que leva o ovócito do ovário ao útero. A fecundação costuma acontecer nele.
+fimbriae-of-uterine-tube|Fimbriae of uterine tube|Fímbrias da tuba uterina|Fimbriae tubae uterinae|orgao|6|uterine-tube|#c9716f|
+infundibulum-of-uterine-tube|Infundibulum of uterine tube|Infundíbulo da tuba uterina|Infundibulum tubae uterinae|orgao|6|uterine-tube|#d07d7a|
+ampulla-of-uterine-tube|Ampulla of uterine tube|Ampola da tuba uterina|Ampulla tubae uterinae|orgao|6|uterine-tube|#d98a86|
+isthmus-of-uterine-tube|Isthmus of uterine tube|Istmo da tuba uterina|Isthmus tubae uterinae|orgao|6|uterine-tube|#e09a94|
+uterus|*|Útero|Uterus|orgao|6||#c96f6b|Órgão muscular oco entre a bexiga e o reto. Recebe o embrião, abriga a gestação e se contrai no parto.
+fundus-of-uterus|Fundus of uterus|Fundo do útero|Fundus uteri|orgao|6|uterus|#c2635f|
+body-of-uterus|Body of uterus|Corpo do útero|Corpus uteri|orgao|6|uterus|#c96f6b|
+anterior-wall-of-uterus|Anterior wall of uterus|Parede anterior do útero|Paries anterior uteri|orgao|6|uterus|#cf7a75|
+posterior-wall-of-uterus|Posterior wall of uterus|Parede posterior do útero|Paries posterior uteri|orgao|6|uterus|#cf7a75|
+isthmus-of-uterus|Isthmus of uterus|Istmo do útero|Isthmus uteri|orgao|6|uterus|#d68a82|
+cervix-of-uterus|Cervix of uterus|Colo do útero|Cervix uteri|orgao|6||#e0a097|Parte inferior e estreita do útero, que se abre na vagina. É onde se colhe o exame preventivo; o HPV causa quase todos os cânceres do colo.
+internal-os-of-uterus|Anatomical internal os of uterus|Óstio interno do útero|Ostium anatomicum uteri internum|orgao|6||#8f3f3d|Passagem entre a cavidade do útero e o canal do colo.
+external-os-of-uterus|External os of uterus|Óstio do útero|Ostium uteri|orgao|6||#8f3f3d|Abertura do canal do colo na vagina. Costuma ser redonda em quem não teve parto vaginal e em fenda em quem teve.
+vagina|Vagina|Vagina|Vagina|orgao|6||#d98f88|Canal muscular do colo do útero ao vestíbulo da vagina, entre a uretra e o reto. É o canal do parto.
+urethra-of-female|Female urethra|Uretra feminina|Urethra feminina|orgao|6||#e3b28f|Canal curto, de cerca de 4 cm, da bexiga ao vestíbulo da vagina. O trajeto curto ajuda a explicar por que a infecção urinária é mais comum em mulheres.
+vesico-uterine-pouch|Vesico-uterine pouch|Escavação vesicouterina|Excavatio vesicouterina|fascia|6||#e2d3c2|Recesso do peritônio entre a bexiga e o útero.
+broad-ligament-of-uterus|Broad ligament of uterus|Ligamento largo do útero|Ligamentum latum uteri|fascia|6||#e2d3c2|Dobra do peritônio entre os lados do útero e a parede da pelve. Envolve a tuba uterina e conduz vasos.
+mesosalpinx|Mesosalpinx|Mesossalpinge|Mesosalpinx|fascia|6||#e6d9ca|Parte do ligamento largo que sustenta a tuba uterina.
+mesovarium|Mesovarium|Mesovário|Mesovarium|fascia|6||#e6d9ca|Parte do ligamento largo que prende o ovário.
+round-ligament-of-uterus|Round ligament of uterus|Ligamento redondo do útero|Ligamentum teres uteri|articulacao|6||#d9c3a0|Vai do útero ao lábio maior, pelo canal inguinal. Estica na gestação e pode causar dor na virilha.
+uterosacral-ligament|Uterosacral ligament|Ligamento uterossacro|Ligamentum rectouterinum|articulacao|6||#d9c3a0|Liga o colo do útero ao sacro e ajuda a sustentar o útero.
+cardinal-ligament|Cardinal ligament|Ligamento cardinal|Ligamentum transversum cervicis|articulacao|6||#d9c3a0|Liga o colo do útero à parede lateral da pelve. A artéria uterina passa nele, por cima do ureter, ponto de atenção na histerectomia.
+ligament-of-ovary|Ligament of ovary|Ligamento útero-ovárico|Ligamentum ovarii proprium|articulacao|6||#d9c3a0|Liga o ovário ao útero, logo abaixo da tuba uterina.
+suspensory-ligament-of-ovary|Suspensory ligament of ovary|Ligamento suspensor do ovário|Ligamentum suspensorium ovarii|fascia|6||#e2d3c2|Dobra do peritônio que leva os vasos do ovário a partir da parede da pelve.
+uterine-artery|Uterine artery|Artéria uterina|Arteria uterina|arteria|5||#c4262b|Ramo da artéria ilíaca interna para o útero. Cruza por cima do ureter perto do colo do útero.
+uterine-vein|Uterine vein|Veia uterina|Venae uterinae|veia|5||#3d6fb0|Drena o útero para a veia ilíaca interna.

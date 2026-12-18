@@ -1,0 +1,506 @@
+{
+"tratamentos": [
+{
+"id": "hip-replacement",
+"nome": "Prótese total de quadril",
+"grupo": "Próteses e implantes",
+"lados": true,
+"prof": 8,
+"pecas": [
+"cut-femur",
+"acetabular-component",
+"prosthetic-femoral-head",
+"femoral-stem"
+],
+"esconde": [
+"femur",
+"articular-capsule-of-hip-joint",
+"descending-part-of-iliofemoral-ligament",
+"transverse-part-of-iliofemoral-ligament",
+"ischiofemoral-ligament",
+"pubofemoral-ligament",
+"ligament-of-head-of-femur",
+"acetabular-labrum",
+"transverse-acetabular-ligament"
+],
+"vidro": [
+"cut-femur"
+],
+"foco": [
+"acetabular-component",
+"femoral-stem"
+],
+"dir": [
+-0.35,
+0.05,
+1
+],
+"texto": "A cabeça e o colo do fêmur são retirados. Uma haste entra no canal do osso e uma taça reveste o acetábulo. Usada na artrose avançada e em fraturas do colo do fêmur."
+},
+{
+"id": "knee-replacement",
+"nome": "Prótese total de joelho",
+"grupo": "Próteses e implantes",
+"lados": true,
+"prof": 8,
+"pecas": [
+"femoral-component-of-knee",
+"cut-tibia",
+"tibial-component-of-knee",
+"polyethylene-insert"
+],
+"esconde": [
+"tibia",
+"lateral-meniscus",
+"medial-meniscus",
+"anterior-cruciate-ligament",
+"posterior-cruciate-ligament",
+"articular-capsule-of-knee-joint",
+"transverse-ligament-of-knee"
+],
+"vidro": [
+"cut-tibia"
+],
+"foco": [
+"femoral-component-of-knee",
+"tibial-component-of-knee"
+],
+"dir": [
+-0.7,
+0.1,
+1
+],
+"texto": "O fim do fêmur recebe uma capa de metal e o topo da tíbia, uma base. Entre as duas fica uma peça de polietileno, que faz o papel da cartilagem."
+},
+{
+"id": "transtibial-prosthesis-use",
+"nome": "Prótese de perna, abaixo do joelho",
+"grupo": "Próteses e implantes",
+"lados": true,
+"prof": 0,
+"pecas": [
+"transtibial-prosthesis"
+],
+"esconde": [],
+"vidro": [],
+"amputa": true,
+"foco": [
+"transtibial-prosthesis"
+],
+"dir": [
+-0.6,
+0.08,
+1
+],
+"texto": "O encaixe envolve o coto e distribui o peso. Um tubo leva a carga até o pé. Manter o joelho próprio reduz o gasto de energia para andar."
+},
+{
+"id": "femoral-nailing",
+"nome": "Haste intramedular do fêmur",
+"grupo": "Próteses e implantes",
+"lados": true,
+"prof": 8,
+"pecas": [
+"femoral-nail",
+"lag-screw",
+"distal-locking-screws"
+],
+"esconde": [],
+"vidro": [
+"femur"
+],
+"foco": [
+"femoral-nail"
+],
+"dir": [
+-0.25,
+0.05,
+1
+],
+"texto": "Haste que passa por dentro do fêmur e é travada por parafusos no colo e perto do joelho. Usada em fraturas da diáfise e da região do trocanter."
+},
+{
+"id": "distal-radius-plate",
+"nome": "Placa volar no rádio",
+"grupo": "Próteses e implantes",
+"lados": true,
+"prof": 8,
+"pecas": [
+"volar-plate-of-radius",
+"plate-screws-of-radius"
+],
+"esconde": [],
+"vidro": [],
+"foco": [
+"volar-plate-of-radius"
+],
+"dir": [
+-0.1,
+0.05,
+1
+],
+"texto": "Placa presa na face palmar do rádio, perto do punho. Trata a fratura do rádio distal, comum na queda com a mão apoiada."
+},
+{
+"id": "lumbar-fusion",
+"nome": "Artrodese lombar L4–L5",
+"grupo": "Próteses e implantes",
+"lados": false,
+"prof": 8,
+"pecas": [
+"pedicle-screws",
+"spinal-rod",
+"interbody-cage"
+],
+"esconde": [
+"intervertebral-disc-l4-l5"
+],
+"vidro": [
+"vertebra-l4",
+"vertebra-l5"
+],
+"foco": [
+"pedicle-screws"
+],
+"dir": [
+-0.9,
+0.25,
+-1
+],
+"texto": "Parafusos nos pedículos e barras unem duas vértebras. Um espaçador ocupa o lugar do disco. O segmento deixa de se mover."
+},
+{
+"id": "pacemaker",
+"nome": "Marca-passo",
+"grupo": "Próteses e implantes",
+"lados": false,
+"prof": 8,
+"pecas": [
+"pacemaker-generator",
+"pacemaker-lead"
+],
+"esconde": [],
+"vidro": [
+"right-atrium",
+"right-ventricle",
+"superior-vena-cava",
+"left-brachiocephalic-vein",
+"left-subclavian-vein",
+"clavicle",
+"body-of-sternum",
+"manubrium-of-sternum",
+"first-rib",
+"second-rib",
+"third-rib",
+"fourth-rib",
+"fifth-rib",
+"sixth-rib",
+"costal-cartilage-of-first-rib",
+"costal-cartilage-of-second-rib",
+"costal-cartilage-of-third-rib",
+"costal-cartilage-of-fourth-rib",
+"costal-cartilage-of-fifth-rib",
+"costal-cartilage-of-sixth-rib",
+"left-atrium",
+"left-ventricle"
+],
+"foco": [
+"pacemaker-generator",
+"pacemaker-lead"
+],
+"dir": [
+0.15,
+0.05,
+1
+],
+"texto": "O gerador fica sob a pele, abaixo da clavícula. O eletrodo passa pela veia subclávia e chega ao ventrículo direito, onde estimula o coração quando o ritmo falha."
+},
+{
+"id": "cervical-collar-use",
+"nome": "Colar cervical",
+"grupo": "Órteses e coletes",
+"lados": false,
+"prof": 0,
+"pecas": [
+"cervical-collar"
+],
+"esconde": [],
+"vidro": [],
+"foco": [
+"cervical-collar"
+],
+"dir": [
+0.5,
+0.1,
+1
+],
+"texto": "Limita o movimento do pescoço. Usado por tempo curto, após trauma ou cirurgia."
+},
+{
+"id": "thoracolumbar-brace-use",
+"nome": "Colete toracolombar",
+"grupo": "Órteses e coletes",
+"lados": false,
+"prof": 0,
+"pecas": [
+"thoracolumbar-brace"
+],
+"esconde": [],
+"vidro": [],
+"foco": [
+"thoracolumbar-brace"
+],
+"dir": [
+0.45,
+0.06,
+1
+],
+"texto": "Concha rígida que limita a flexão e a rotação do tronco. Usada em fraturas vertebrais estáveis e depois de algumas cirurgias da coluna."
+},
+{
+"id": "wrist-splint-use",
+"nome": "Tala de punho",
+"grupo": "Órteses e coletes",
+"lados": true,
+"prof": 0,
+"pecas": [
+"wrist-splint"
+],
+"esconde": [],
+"vidro": [],
+"foco": [
+"wrist-splint"
+],
+"dir": [
+-0.2,
+0.05,
+1
+],
+"texto": "Mantém o punho reto e deixa os dedos livres. Costuma ser a primeira medida na síndrome do túnel do carpo, sobretudo à noite."
+},
+{
+"id": "knee-brace-use",
+"nome": "Joelheira articulada",
+"grupo": "Órteses e coletes",
+"lados": true,
+"prof": 0,
+"pecas": [
+"hinged-knee-brace"
+],
+"esconde": [],
+"vidro": [],
+"foco": [
+"hinged-knee-brace"
+],
+"dir": [
+-0.7,
+0.05,
+1
+],
+"texto": "Duas faixas ligadas por hastes com dobradiça. Protege os ligamentos e controla quanto o joelho dobra."
+},
+{
+"id": "dental-implant-use",
+"nome": "Implante dentário",
+"grupo": "Odontologia",
+"lados": true,
+"prof": 8,
+"pecas": [
+"dental-implant",
+"implant-abutment",
+"implant-crown"
+],
+"esconde": [
+"lower-first-molar-tooth"
+],
+"vidro": [
+"mandible"
+],
+"foco": [
+"dental-implant",
+"implant-crown"
+],
+"dir": [
+-1,
+0.1,
+0.55
+],
+"texto": "Substitui o primeiro molar inferior. O parafuso de titânio se une ao osso da mandíbula, o pilar o liga à coroa. O nervo alveolar inferior, logo abaixo, define o comprimento seguro."
+},
+{
+"id": "fixed-braces",
+"nome": "Aparelho ortodôntico fixo",
+"grupo": "Odontologia",
+"lados": false,
+"prof": 8,
+"pecas": [
+"upper-brackets",
+"upper-archwire",
+"lower-brackets",
+"lower-archwire"
+],
+"esconde": [],
+"vidro": [],
+"foco": [
+"upper-brackets",
+"lower-brackets"
+],
+"dir": [
+-0.35,
+0,
+1
+],
+"texto": "Bráquetes colados nos dentes e ligados por um arco metálico. A força leve e contínua remodela o osso e move os dentes."
+},
+{
+"id": "root-canal",
+"nome": "Tratamento de canal",
+"grupo": "Odontologia",
+"lados": true,
+"prof": 8,
+"pecas": [
+"root-canal-filling"
+],
+"esconde": [],
+"vidro": [
+"upper-medial-incisor",
+"maxilla"
+],
+"foco": [
+"root-canal-filling"
+],
+"dir": [
+-0.45,
+0.02,
+1
+],
+"texto": "No incisivo central superior, a polpa é retirada e o canal é limpo e preenchido com guta-percha. Uma restauração fecha a abertura."
+}
+],
+"pecas": {
+"cut-femur": [
+"Fêmur preparado",
+"Fêmur sem a cabeça e parte do colo, como fica na cirurgia de prótese."
+],
+"acetabular-component": [
+"Componente acetabular",
+"Taça de metal fixada no acetábulo, com revestimento interno de polietileno."
+],
+"prosthetic-femoral-head": [
+"Cabeça femoral protética",
+"Esfera de cerâmica ou metal que gira dentro da taça. No modelo tem 32 mm."
+],
+"femoral-stem": [
+"Haste femoral",
+"Haste de titânio dentro do canal do fêmur. Pode ser cimentada ou de encaixe, com crescimento do osso sobre ela."
+],
+"femoral-component-of-knee": [
+"Componente femoral do joelho",
+"Capa metálica que cobre os côndilos do fêmur."
+],
+"cut-tibia": [
+"Tíbia preparada",
+"Tíbia com o topo cortado para receber a prótese."
+],
+"tibial-component-of-knee": [
+"Componente tibial do joelho",
+"Base metálica com quilha, presa no topo da tíbia."
+],
+"polyethylene-insert": [
+"Inserto de polietileno",
+"Peça entre os componentes de metal. É a que mais se desgasta com os anos."
+],
+"transtibial-prosthesis": [
+"Prótese transtibial",
+"Encaixe, adaptadores, tubo e pé protético."
+],
+"femoral-nail": [
+"Haste intramedular",
+"Haste de titânio no canal do fêmur."
+],
+"lag-screw": [
+"Parafuso deslizante do colo",
+"Vai da lateral do fêmur até a cabeça e permite que a fratura se comprima."
+],
+"distal-locking-screws": [
+"Parafusos de bloqueio distais",
+"Travam a haste perto do joelho e evitam rotação e encurtamento."
+],
+"volar-plate-of-radius": [
+"Placa volar do rádio",
+"Placa de titânio moldada à face palmar do rádio."
+],
+"plate-screws-of-radius": [
+"Parafusos da placa do rádio",
+"Sete parafusos: quatro perto da articulação e três na diáfise."
+],
+"pedicle-screws": [
+"Parafusos pediculares",
+"Entram pelos pedículos até o corpo da vértebra. Passam perto das raízes nervosas."
+],
+"spinal-rod": [
+"Barra da coluna",
+"Liga os parafusos de cada lado."
+],
+"interbody-cage": [
+"Espaçador intersomático",
+"Ocupa o espaço do disco e abriga enxerto ósseo."
+],
+"pacemaker-generator": [
+"Gerador do marca-passo",
+"Contém a bateria e o circuito. Costuma durar de 5 a 15 anos."
+],
+"pacemaker-lead": [
+"Eletrodo do marca-passo",
+"Fio que leva o estímulo até o ventrículo direito e lê o ritmo do coração."
+],
+"cervical-collar": [
+"Colar cervical",
+"Colar de espuma firme, mais alto sob o queixo."
+],
+"thoracolumbar-brace": [
+"Colete toracolombar",
+"Concha rígida com três faixas de ajuste."
+],
+"wrist-splint": [
+"Tala de punho",
+"Tala palmar com três faixas."
+],
+"hinged-knee-brace": [
+"Joelheira articulada",
+"Faixas na coxa e na perna, com hastes e dobradiças dos dois lados."
+],
+"dental-implant": [
+"Implante de titânio",
+"Parafuso que faz o papel da raiz."
+],
+"implant-abutment": [
+"Pilar protético",
+"Peça entre o implante e a coroa."
+],
+"implant-crown": [
+"Coroa sobre implante",
+"Parte visível do dente, em cerâmica."
+],
+"upper-brackets": [
+"Bráquetes superiores",
+"Peças coladas nos dentes superiores."
+],
+"lower-brackets": [
+"Bráquetes inferiores",
+"Peças coladas nos dentes inferiores."
+],
+"upper-archwire": [
+"Arco superior",
+"Fio que passa pelos bráquetes superiores."
+],
+"lower-archwire": [
+"Arco inferior",
+"Fio que passa pelos bráquetes inferiores."
+],
+"root-canal-filling": [
+"Obturação do canal",
+"Guta-percha no canal da raiz e restauração na abertura."
+]
+}
+}

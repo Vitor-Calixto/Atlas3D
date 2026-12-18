@@ -1,0 +1,357 @@
+Median nerve|Formado pelos fascículos lateral e medial do plexo braquial (C6–T1). Desce com a artéria braquial, passa entre as cabeças do pronador redondo e entra na mão pelo túnel do carpo. Inerva a maior parte dos flexores do antebraço e os músculos tenares.
+Ulnar nerve|Ramo terminal do fascículo medial (C8–T1). Passa atrás do epicôndilo medial, onde é superficial, e entra na mão por fora do túnel do carpo, ao lado do pisiforme. Inerva a maioria dos músculos intrínsecos da mão.
+Radial nerve|Continuação do fascículo posterior (C5–T1). Contorna o úmero no sulco do nervo radial e se divide no cotovelo em ramos superficial e profundo. Inerva os extensores do braço e do antebraço.
+Axillary nerve|Ramo do fascículo posterior (C5–C6). Contorna o colo cirúrgico do úmero com a artéria circunflexa posterior. Inerva o deltoide e o redondo menor.
+Musculocutaneous nerve|Ramo do fascículo lateral (C5–C7). Costuma perfurar o coracobraquial, inerva a região anterior do braço e continua como nervo cutâneo lateral do antebraço.
+Palmar branch of median nerve|Ramo sensitivo que sai do mediano antes do punho e passa por cima do retináculo dos flexores, fora do túnel do carpo. É uma das estruturas a proteger na abordagem palmar.
+Anterior interosseous nerve of forearm|Ramo motor do mediano que desce junto à membrana interóssea até o pronador quadrado.
+Posterior interosseous nerve of forearm|Continuação do ramo profundo do nervo radial depois de atravessar o supinador. Inerva os extensores do punho e dos dedos.
+Deep branch of ulnar nerve|Ramo motor que acompanha o arco palmar profundo e inerva os interósseos, o adutor do polegar e os músculos hipotenares.
+Axillary artery|Continuação da artéria subclávia a partir da margem lateral da 1ª costela; passa a se chamar braquial na margem inferior do redondo maior.
+Brachial artery|Principal artéria do braço. Na fossa cubital, medial ao tendão do bíceps, divide-se em radial e ulnar.
+Radial artery|Desce pelo lado lateral do antebraço, é palpável no punho e termina formando o arco palmar profundo.
+Ulnar artery|Maior ramo terminal da braquial. Entra na mão ao lado do nervo ulnar e forma a maior parte do arco palmar superficial.
+Superficial palmar arch|Arco arterial logo abaixo da aponeurose palmar, formado sobretudo pela artéria ulnar. Dá as artérias digitais palmares comuns.
+Deep palmar arch|Arco arterial sobre as bases dos metacarpais, formado sobretudo pela artéria radial.
+Cephalic vein|Veia superficial do lado lateral do membro; sobe pelo sulco deltopeitoral até a veia axilar.
+Basilic vein|Veia superficial do lado medial; perfura a fáscia do braço e participa da formação da veia axilar.
+Median cubital vein|Comunica as veias cefálica e basílica na fossa cubital. Local comum de punção venosa.
+Flexor retinaculum of wrist|Faixa fibrosa que fecha o túnel do carpo, presa ao escafoide e ao trapézio de um lado e ao pisiforme e ao hamato do outro. Abaixo dela passam o nervo mediano e nove tendões flexores.
+Flexor retinaculum band of original model|No Z-Anatomy, esta faixa aparece com o nome de retináculo dos flexores, mas envolve o punho por fora do tendão do palmar longo. O ligamento que fecha o túnel do carpo foi modelado à parte pelo projeto. A conferir com anatomista.
+Palmar aponeurosis|Parte central e espessa da fáscia palmar, em continuidade com o tendão do palmar longo. Protege vasos e nervos da palma.
+Common flexor tendon sheath|Bainha sinovial que envolve os tendões dos flexores superficial e profundo dos dedos no túnel do carpo.
+Interosseous membrane of forearm|Lâmina fibrosa que une rádio e ulna, separa os compartimentos do antebraço e dá origem a músculos profundos.
+Humerus|Osso do braço. Articula-se com a escápula no ombro e com rádio e ulna no cotovelo. O nervo axilar contorna o colo cirúrgico; o radial, o corpo; o ulnar, o epicôndilo medial.
+Radius|Osso lateral do antebraço. A extremidade distal, larga, forma a maior parte da articulação do punho.
+Ulna|Osso medial do antebraço. O olécrano e o processo coronoide formam a articulação em dobradiça com o úmero.
+Scapula|Osso plano do ombro, com a cavidade glenoidal, o acrômio, o processo coracoide e a espinha.
+Clavicle|Liga o esterno ao acrômio e mantém o membro superior afastado do tronco.
+Scaphoid bone|Maior osso da fileira proximal do carpo, no assoalho da tabaqueira anatômica. Osso do carpo fraturado com mais frequência.
+Lunate bone|Osso central da fileira proximal, em forma de meia-lua; articula-se com o rádio.
+Capitate bone|Maior osso do carpo, no centro da fileira distal.
+Hamate bone|Osso medial da fileira distal, com um gancho (hâmulo) onde se prende o retináculo dos flexores.
+Pisiform bone|Osso sesamoide no tendão do flexor ulnar do carpo.
+Left ventricle|Câmara que bombeia o sangue oxigenado para a aorta. Tem a parede mais espessa do coração, porque vence a pressão de todo o corpo.
+Right ventricle|Câmara que bombeia o sangue pobre em oxigênio para o tronco pulmonar. Forma a maior parte da face anterior do coração.
+Left atrium|Recebe o sangue oxigenado das veias pulmonares e o envia ao ventrículo esquerdo pela valva mitral. É a câmara mais posterior.
+Right atrium|Recebe o sangue das veias cavas e do seio coronário e o envia ao ventrículo direito pela valva tricúspide. Contém o nó sinoatrial.
+Ascending aorta|Primeira parte da aorta, a partir do ventrículo esquerdo. Dela saem as artérias coronárias.
+Aortic arch|Curva da aorta sobre o brônquio esquerdo. Dá o tronco braquiocefálico, a carótida comum esquerda e a subclávia esquerda.
+Thoracic aorta|Desce pelo mediastino posterior e dá ramos para a parede do tórax, os brônquios e o esôfago.
+Abdominal aorta|Vai do diafragma até L4, onde se divide nas ilíacas comuns. Irriga as vísceras abdominais.
+Superior vena cava|Leva ao átrio direito o sangue da cabeça, do pescoço, dos membros superiores e do tórax.
+Inferior vena cava (abdominal part)|Maior veia do corpo. Sobe à direita da aorta e leva ao átrio direito o sangue da metade inferior do corpo.
+Pulmonary trunk|Sai do ventrículo direito e se divide nas artérias pulmonares. Conduz sangue pobre em oxigênio.
+Left coronary artery|Sai do seio da aorta e se divide em ramo interventricular anterior e ramo circunflexo.
+Right coronary artery|Percorre o sulco coronário direito. Na maioria das pessoas, dá o ramo interventricular posterior.
+Anterior interventricular artery|Desce no sulco interventricular anterior e irriga a parede anterior e a maior parte do septo. Também chamada de descendente anterior.
+Hepatic portal vein|Formada atrás do pâncreas pela união das veias mesentérica superior e esplênica. Leva ao fígado o sangue do tubo digestório e do baço.
+Coeliac trunk|Primeiro ramo ímpar da aorta abdominal. Dá as artérias gástrica esquerda, esplênica e hepática comum.
+Superior mesenteric artery|Irriga do duodeno distal até cerca de dois terços do colo transverso.
+Inferior mesenteric artery|Irriga o colo a partir do terço distal do transverso até a parte alta do reto.
+Femoral artery|Continuação da ilíaca externa abaixo do ligamento inguinal. Principal artéria do membro inferior; palpável na virilha.
+Popliteal artery|Continuação da femoral atrás do joelho. Divide-se em artérias tibiais anterior e posterior.
+Great saphenous vein|Veia superficial mais longa do corpo. Sobe à frente do maléolo medial até a veia femoral.
+Small saphenous vein|Veia superficial que sobe atrás do maléolo lateral até a veia poplítea.
+Femoral vein|Acompanha a artéria femoral e continua como ilíaca externa. Fica medial à artéria na virilha.
+Liver|Maior glândula do corpo, no quadrante superior direito. Produz bile, processa nutrientes absorvidos e metaboliza medicamentos.
+Gallbladder|Armazena e concentra a bile entre as refeições. Fica sob o lobo direito do fígado.
+Bile duct|Formado pela união dos ductos hepático comum e cístico. Leva a bile até o duodeno.
+Stomach|Parte dilatada do tubo digestório entre o esôfago e o duodeno. Mistura o alimento com suco gástrico e inicia a digestão de proteínas.
+Oesophagus|Tubo muscular que leva o alimento da faringe ao estômago, passando atrás da traqueia e do coração.
+Duodenum|Primeira parte do intestino delgado, em forma de C em volta da cabeça do pâncreas. Recebe a bile e o suco pancreático.
+Jejunum|Parte do intestino delgado depois do duodeno, onde ocorre grande parte da absorção de nutrientes.
+Ascending colon|Sobe do ceco até a flexura direita do colo, junto à parede posterior do abdome.
+Transverse colon|Atravessa o abdome da flexura direita à esquerda, suspenso pelo mesocolo transverso.
+Descending colon|Desce da flexura esquerda até o colo sigmoide.
+Sigmoid colon|Parte em S que liga o colo descendente ao reto.
+Vermiform appendix|Tubo estreito com tecido linfoide, ligado ao ceco. Sua posição varia entre as pessoas.
+Pancreas|Glândula atrás do estômago. Libera enzimas no duodeno e hormônios, como a insulina, no sangue.
+Spleen|Órgão linfoide à esquerda, junto às costelas 9 a 11. Filtra o sangue e remove hemácias velhas.
+Kidney|Filtra o sangue, forma a urina e regula água, sais e pressão. Fica atrás do peritônio; o direito costuma ser um pouco mais baixo. Malha vinda do BodyParts3D.
+Suprarenal gland|Glândula sobre o polo superior do rim. O córtex produz cortisol e aldosterona; a medula, adrenalina.
+Ureter|Tubo muscular que leva a urina do rim à bexiga.
+Urinary bladder|Reservatório muscular de urina, atrás da sínfise púbica.
+Urethra|Conduz a urina da bexiga para o exterior; no homem, também o sêmen.
+Prostate|Glândula abaixo da bexiga, atravessada pela uretra. Produz parte do líquido seminal.
+Testis|Produz espermatozoides e testosterona.
+Trachea|Via aérea da laringe até a bifurcação nos brônquios principais, mantida aberta por cartilagens em forma de C.
+Right main bronchus|Mais largo, curto e vertical que o esquerdo. Por isso, corpos estranhos costumam ir para o lado direito.
+Left main bronchus|Passa sob o arco da aorta até o hilo do pulmão esquerdo. É mais longo e horizontal que o direito.
+Superior lobe of right lung|Lobo acima das fissuras oblíqua e horizontal do pulmão direito.
+Middle lobe of right lung|Lobo entre as fissuras horizontal e oblíqua. Existe só no pulmão direito.
+Inferior lobe of right lung|Lobo abaixo da fissura oblíqua, apoiado no diafragma.
+Superior lobe of left lung|Lobo acima da fissura oblíqua. Inclui a língula, que corresponde ao lobo médio direito.
+Inferior lobe of left lung|Lobo abaixo da fissura oblíqua, apoiado no diafragma.
+Thyroid gland|Glândula à frente da traqueia, com dois lobos unidos pelo istmo. Seus hormônios regulam o metabolismo.
+Tongue|Órgão muscular do paladar, da fala e da deglutição.
+Parotid gland|Maior glândula salivar, à frente da orelha. O nervo facial passa por dentro dela.
+Submandibular gland|Glândula salivar sob a mandíbula, responsável por grande parte da saliva em repouso.
+Epiglottis|Cartilagem em forma de folha que ajuda a cobrir a entrada da laringe na deglutição.
+Pleura|Membrana dupla que envolve os pulmões e reveste o tórax, com uma fina camada de líquido entre as folhas.
+Greater omentum|Prega de peritônio com gordura que pende do estômago e cobre os intestinos.
+Femur|Osso da coxa, o mais longo e resistente do corpo. Articula-se com o osso do quadril e com a tíbia.
+Tibia|Osso medial da perna, que recebe a maior parte do peso. Sua extremidade distal forma o maléolo medial.
+Fibula|Osso lateral da perna. Dá origem a músculos e forma o maléolo lateral.
+Patella|Osso sesamoide no tendão do quadríceps. Aumenta a eficiência da extensão do joelho.
+Hip bone|Formado pela fusão de ílio, ísquio e púbis. Articula-se com o fêmur no acetábulo.
+Sacrum|Cinco vértebras fundidas que ligam a coluna à pelve.
+Coccyx|Vértebras rudimentares fundidas na ponta da coluna.
+Calcaneus|Osso do calcanhar, o maior do pé. Recebe o tendão do calcâneo.
+Talus|Transmite o peso da tíbia para o pé. Nenhum músculo se insere nele.
+Atlas (C1)|Primeira vértebra cervical, em anel, sem corpo. Sustenta o crânio e permite o movimento de "sim".
+Axis (C2)|Segunda vértebra cervical. Seu dente serve de pivô para o movimento de "não".
+Frontal bone|Forma a testa e o teto das órbitas.
+Parietal bone|Forma, com o do outro lado, a maior parte do teto do crânio.
+Occipital bone|Forma a parte posterior e a base do crânio. Contém o forame magno.
+Temporal bone|Forma a lateral e a base do crânio e abriga as estruturas da audição e do equilíbrio.
+Sphenoid bone|Osso em forma de borboleta no centro da base do crânio. A sela turca abriga a hipófise.
+Mandible|Osso móvel da face. Sustenta os dentes inferiores.
+Maxilla|Sustenta os dentes superiores e forma parte da órbita, do nariz e do palato duro.
+Zygomatic bone|Forma a proeminência da bochecha.
+Hyoid bone|Osso do pescoço em U, sem articulação com outro osso. Sustenta a língua.
+Body of sternum|Parte central do esterno, onde se prendem as cartilagens costais.
+Manubrium of sternum|Parte superior do esterno. Articula-se com as clavículas e com a 1ª costela.
+Sciatic nerve|Nervo mais calibroso do corpo (L4–S3). Desce atrás da coxa e se divide em tibial e fibular comum.
+Femoral nerve|Formado por L2–L4. Inerva os músculos anteriores da coxa e a pele da face anterior e medial.
+Obturator nerve|Formado por L2–L4. Passa pelo canal obturatório e inerva os adutores da coxa.
+Tibial nerve|Divisão do isquiático (L4–S3). Inerva a parte posterior da perna e a planta do pé.
+Common fibular nerve|Divisão do isquiático (L4–S2). Contorna o colo da fíbula, onde é superficial e vulnerável.
+Vagus nerve (X)|Décimo nervo craniano. Leva fibras parassimpáticas ao coração, aos pulmões e a grande parte do tubo digestório.
+Optic nerve (II)|Segundo nervo craniano. Conduz a visão da retina ao cérebro.
+Facial nerve (VII)|Sétimo nervo craniano. Inerva os músculos da expressão facial e conduz o paladar dos dois terços anteriores da língua.
+Trigeminal nerve (V)|Quinto nervo craniano. Dá a sensibilidade da face e inerva os músculos da mastigação.
+Corpus callosum|Maior feixe de fibras que une os dois hemisférios cerebrais.
+Thalamus|Estação de passagem da maior parte das informações sensitivas que chegam ao córtex.
+Hypothalamus|Controla a hipófise, a temperatura, a fome, a sede e o sistema autônomo.
+Pons|Parte do tronco encefálico entre o mesencéfalo e o bulbo. Liga-se ao cerebelo.
+Precentral gyrus|Contém o córtex motor primário, que comanda os movimentos voluntários do lado oposto do corpo.
+Postcentral gyrus|Contém o córtex somatossensitivo primário, que recebe a sensibilidade do lado oposto do corpo.
+Iliotibial tract|Espessamento lateral da fáscia lata, do ílio à tíbia. Recebe o tensor da fáscia lata e parte do glúteo máximo.
+Calcaneal tendon|Tendão mais forte do corpo. Une o gastrocnêmio e o sóleo ao calcâneo. Também chamado de tendão de Aquiles.
+Anterior cruciate ligament|Impede que a tíbia deslize para a frente em relação ao fêmur.
+Posterior cruciate ligament|Impede que a tíbia deslize para trás em relação ao fêmur.
+Medial meniscus|Fibrocartilagem em C do joelho. Amortece e distribui a carga; é menos móvel que o lateral.
+Lateral meniscus|Fibrocartilagem quase circular do joelho. Amortece e distribui a carga.
+Anterior cells of ethmoid bone|Células aéreas da parte anterior do labirinto etmoidal. Drenam para o meato nasal médio.
+Middle cells of ethmoid bone|Células aéreas da parte média do labirinto etmoidal. Formam a bolha etmoidal e drenam para o meato nasal médio.
+Posterior cells of ethmoid bone|Células aéreas da parte posterior do labirinto etmoidal. Drenam para o meato nasal superior e ficam próximas do nervo óptico.
+Arytenoid cartilage|Cartilagem par em forma de pirâmide, apoiada na cricoide. Seu movimento abre, fecha e tensiona as pregas vocais.
+Corniculate cartilage|Pequena cartilagem par sobre o ápice da aritenoide, na prega ariepiglótica.
+Cricoid cartilage|Anel completo de cartilagem na base da laringe, na altura de C6. Articula-se com a tireoide e com as aritenoides.
+Thyroid cartilage|Maior cartilagem da laringe. Suas duas lâminas se unem à frente e formam a proeminência laríngea, o "pomo de adão".
+Cuboid bone|Osso lateral do tarso, entre o calcâneo e o 4º e 5º metatarsais. Um sulco na face plantar guia o tendão do fibular longo.
+Navicular bone|Osso medial do tarso, entre o tálus e os cuneiformes. Sua tuberosidade recebe o tendão do tibial posterior e ajuda a manter o arco medial.
+Medial cuneiform bone|Maior dos três cuneiformes. Articula-se com o navicular e com o 1º metatarsal; recebe os tendões do tibial anterior e do fibular longo.
+Intermediate cuneiform bone|Menor dos cuneiformes. Articula-se com a base do 2º metatarsal, que fica encaixada entre os cuneiformes vizinhos.
+Lateral cuneiform bone|Cuneiforme entre o intermédio e o cuboide. Articula-se com o navicular e com o 3º metatarsal.
+Sesamoid bones of foot|Pequenos ossos sob a cabeça do 1º metatarsal, nos tendões do flexor curto do hálux. Recebem peso e protegem o tendão do flexor longo.
+Ethmoid bone|Osso leve entre as órbitas. Forma o teto da cavidade nasal com a lâmina cribriforme, por onde passam os filetes do nervo olfatório, e parte do septo nasal.
+Incus|Osso médio da orelha média. Transmite a vibração do martelo para o estribo.
+Malleus|Ossículo preso à membrana timpânica. Recebe a vibração do som e a passa para a bigorna.
+Stapes|Menor osso do corpo. Sua base se encaixa na janela do vestíbulo e transmite a vibração para a orelha interna.
+Inferior nasal concha bone|Osso próprio, em forma de lâmina curva, na parede lateral da cavidade nasal. Aumenta a superfície que aquece e umedece o ar.
+Lacrimal bone|Menor osso da face, na parede medial da órbita. Forma, com a maxila, a fossa do saco lacrimal.
+Lateral process of nasal septal cartilage|Expansão lateral da cartilagem do septo. Sustenta o dorso do nariz abaixo dos ossos nasais.
+Nasal septal cartilage|Forma a parte anterior do septo nasal, entre a lâmina perpendicular do etmoide e o vômer.
+Major alar cartilage|Cartilagem em U que molda a ponta do nariz e mantém a narina aberta.
+Nasal bone|Par de ossos pequenos que forma a raiz do dorso do nariz. Está entre os ossos da face fraturados com mais frequência.
+Palatine bone|Osso em L que forma a parte posterior do palato duro e parte da parede lateral da cavidade nasal.
+Vomer|Lâmina óssea única que forma a parte posteroinferior do septo nasal.
+Sinus of frontal bone|Seio paranasal dentro do osso frontal, acima das órbitas. Drena para o meato nasal médio.
+Sinus of sphenoid bone|Seio paranasal no corpo do esfenoide, abaixo da sela turca. É a via usada no acesso transesfenoidal à hipófise.
+Xiphoid process|Ponta inferior do esterno. É cartilaginoso no jovem e costuma ossificar no adulto. Serve de referência para o nível de T9.
+Trapezium bone|Osso lateral da fileira distal do carpo. Sua articulação em sela com o 1º metacarpal permite a oposição do polegar.
+Trapezoid bone|Menor osso da fileira distal do carpo. Articula-se com a base do 2º metacarpal.
+Triquetrum bone|Osso piramidal, no lado medial da fileira proximal do carpo. O pisiforme se apoia na sua face palmar.
+First metacarpal bone|O mais curto e móvel dos metacarpais. A articulação em sela com o trapézio permite a oposição do polegar.
+Second metacarpal bone|O mais longo dos metacarpais. Sua base é quase imóvel e serve de apoio para a pinça.
+Third metacarpal bone|Fica no eixo da mão. Tem um processo estiloide na base, onde se insere o extensor radial curto do carpo.
+Fourth metacarpal bone|Metacarpal do dedo anular. Sua base é mais móvel que a do 2º e a do 3º, o que ajuda a fechar a mão.
+Fifth metacarpal bone|Metacarpal do dedo mínimo, o mais móvel depois do primeiro. O colo é local comum de fratura por soco.
+First metatarsal bone|O mais curto e robusto dos metatarsais. Recebe grande parte do peso na fase final do passo.
+Second metatarsal bone|O mais longo dos metatarsais, com a base encaixada entre os cuneiformes. É local comum de fratura por estresse.
+Third metatarsal bone|Metatarsal central do pé. Articula-se com o cuneiforme lateral e também está sujeito à fratura por estresse.
+Fourth metatarsal bone|Articula-se com o cuboide e forma, com o 5º, a parte anterior do arco lateral do pé.
+Fifth metatarsal bone|Metatarsal lateral. A tuberosidade da base recebe o tendão do fibular curto e é local frequente de fratura.
+Upper medial incisor|Dente de borda cortante, junto à linha mediana. Tem uma raiz e serve para cortar o alimento. É o mais largo dos incisivos.
+Upper lateral incisor|Menor que o incisivo central superior. Tem uma raiz e grande variação de forma; pode faltar de nascença.
+Upper canine|Dente pontudo, usado para rasgar. Tem a raiz mais longa de todos os dentes.
+Upper first premolar|Tem duas cúspides e, em geral, duas raízes. Ajuda a triturar o alimento.
+Upper second premolar|Tem duas cúspides e, em geral, uma raiz. A raiz pode ficar próxima do seio maxilar.
+Upper first molar tooth|Maior dente superior, com três raízes. Costuma nascer por volta dos 6 anos. Suas raízes ficam próximas do seio maxilar.
+Upper second molar tooth|Tem três raízes, mais próximas entre si que as do primeiro. Costuma nascer por volta dos 12 anos.
+Lower medial incisor|Menor dente permanente. Tem uma raiz e costuma ser um dos primeiros permanentes a nascer.
+Lower lateral incisor|Um pouco maior que o incisivo central inferior. Tem uma raiz.
+Lower canine|Dente pontudo de raiz longa, mais estreito que o canino superior.
+Lower first premolar|Menor dos pré-molares. A cúspide vestibular é bem mais alta que a lingual.
+Lower second premolar|Tem uma raiz e duas ou três cúspides. O forame mentual costuma ficar próximo do ápice da sua raiz.
+Lower first molar tooth|Maior dente inferior, com duas raízes e, em geral, cinco cúspides. Costuma ser o primeiro permanente a nascer, por volta dos 6 anos.
+Lower second molar tooth|Tem duas raízes e, em geral, quatro cúspides em cruz. Costuma nascer por volta dos 12 anos.
+Accessory pancreatic duct|Ducto que drena parte da cabeça do pâncreas e se abre na papila menor do duodeno. Nem sempre está presente ou aberto.
+Pancreatic duct|Percorre todo o pâncreas e leva o suco pancreático ao duodeno. Costuma se unir ao ducto colédoco antes da papila maior.
+Accessory parotid gland|Pequena porção separada de tecido parotídeo ao lado do ducto, sobre o masseter. Não está presente em todas as pessoas.
+Parotid duct|Cruza o masseter, perfura o bucinador e se abre na bochecha, na altura do 2º molar superior.
+Submandibular duct|Leva a saliva da glândula submandibular até a carúncula sublingual, ao lado do frênulo da língua.
+Sublingual gland|Menor das três glândulas salivares maiores, sob a mucosa do assoalho da boca. Drena por vários ductos pequenos.
+Gingiva|Parte da mucosa da boca que envolve o colo dos dentes e cobre os processos alveolares.
+Soft palate|Parte posterior e móvel do palato. Sobe na deglutição e fecha a passagem para o nariz.
+Uvula of palate|Projeção central da borda livre do palato mole.
+Mucosa of nasal cavity|Reveste a cavidade nasal. Aquece, umedece e filtra o ar; a parte superior contém os receptores do olfato.
+Nasopharynx|Parte da faringe atrás da cavidade nasal. Recebe a tuba auditiva e contém a tonsila faríngea.
+Oropharynx|Parte da faringe atrás da boca, do palato mole à epiglote. Passagem comum de ar e alimento.
+Laryngopharynx|Parte inferior da faringe, atrás da laringe. Continua como esôfago na altura de C6.
+Adenohypophysis|Lobo anterior da hipófise. Produz hormônios como GH, prolactina, ACTH, TSH, FSH e LH.
+Neurohypophysis|Lobo posterior da hipófise. Armazena e libera ocitocina e vasopressina, produzidas no hipotálamo.
+Pineal gland|Pequena glândula atrás do terceiro ventrículo. Produz melatonina e participa do ciclo de sono.
+Superior parathyroid gland|Glândula pequena na face posterior da tireoide. Produz o paratormônio, que eleva o cálcio no sangue. Tem posição mais constante que a inferior.
+Inferior parathyroid gland|Glândula pequena junto ao polo inferior da tireoide. Produz o paratormônio. Sua posição varia bastante, o que importa na cirurgia da tireoide.
+Cornea|Camada transparente à frente da íris. Faz a maior parte da refração da luz e não tem vasos sanguíneos.
+Sclera|Camada fibrosa branca do olho. Mantém a forma do bulbo e recebe os músculos extrínsecos.
+Iris|Parte colorida do olho. Seus músculos ajustam o tamanho da pupila e a entrada de luz.
+Lens|Lente transparente atrás da íris. Muda de curvatura para focar de perto. Sua opacidade é a catarata.
+Retina|Camada interna do olho, com os fotorreceptores. Transforma a luz em sinais levados pelo nervo óptico.
+Vitreous body|Gel transparente que preenche o olho entre a lente e a retina.
+Zonular fibres|Fibras finas que prendem a lente ao corpo ciliar e transmitem a ele a tensão que muda o foco.
+Anterior chamber of eyeball|Espaço entre a córnea e a íris, preenchido por humor aquoso. O líquido drena pelo ângulo iridocorneal.
+Anterior segment of eyeball|Parte do olho à frente do corpo vítreo, com córnea, íris e lente.
+Posterior segment of eyeball|Parte do olho atrás da lente, com corpo vítreo, retina e corioide.
+Suspensory ligament of eyeball|Faixa de tecido conjuntivo que sustenta o bulbo do olho por baixo, como uma rede, na órbita.
+Lacrimal gland|Glândula na parte superior e lateral da órbita. Produz a parte aquosa da lágrima.
+Lacrimal canaliculus|Canal fino que leva a lágrima do ponto lacrimal, na pálpebra, até o saco lacrimal.
+Ampulla of lacrimal canaliculus|Pequena dilatação na curva do canalículo lacrimal.
+Lacrimal sac|Recebe a lágrima dos canalículos, na fossa lacrimal, e continua como ducto lacrimonasal.
+Nasolacrimal duct|Leva a lágrima do saco lacrimal ao meato nasal inferior.
+Tympanic membrane|Membrana fina entre o meato acústico externo e a orelha média. Vibra com o som e move o martelo.
+Ductus deferens|Tubo muscular que leva os espermatozoides do epidídimo até perto da próstata. É o ducto seccionado na vasectomia.
+Ejaculatory duct|Formado pela união do ducto deferente com o ducto da glândula seminal. Atravessa a próstata e se abre na uretra.
+Seminal gland|Glândula atrás da bexiga. Produz a maior parte do volume do sêmen.
+Epididymis|Tubo enovelado na face posterior do testículo, onde os espermatozoides amadurecem e ficam armazenados.
+Corpus cavernosum of penis|Coluna par de tecido erétil no dorso do pênis. Enche-se de sangue na ereção.
+Corpus spongiosum of penis|Coluna única de tecido erétil que envolve a uretra e termina na glande.
+Glans penis|Extremidade do pênis, formada pela expansão do corpo esponjoso.
+Free taenia|Uma das três faixas de músculo longitudinal do colo, visível na sua face livre. Leva à base do apêndice, o que ajuda a achá-lo na cirurgia.
+Mesocolic taenia|Faixa de músculo longitudinal do colo, na linha de fixação do mesocolo.
+Omental taenia|Faixa de músculo longitudinal do colo, na linha de fixação do omento maior no colo transverso.
+Left superior lobar bronchus|Ramo do brônquio principal esquerdo para o lobo superior, incluindo a língula.
+Left inferior lobar bronchus|Ramo do brônquio principal esquerdo para o lobo inferior.
+Right superior lobar bronchus|Primeiro ramo do brônquio principal direito. Vai para o lobo superior.
+Middle lobar bronchus|Ramo do brônquio intermédio para o lobo médio do pulmão direito.
+Right inferior lobar bronchus|Continuação do brônquio intermédio para o lobo inferior direito. É destino comum de material aspirado.
+Intermediate bronchus|Trecho do brônquio direito entre a saída do lobar superior e a divisão em lobares médio e inferior.
+Posterior segment of liver (I)|Corresponde ao lobo caudado. Recebe ramos dos dois lados da veia porta e drena direto na veia cava inferior.
+Left posterior lateral segment of liver (II)|Parte superior e lateral do fígado esquerdo, à esquerda do ligamento falciforme.
+Left anterior lateral segment of liver (III)|Parte inferior e lateral do fígado esquerdo, à esquerda do ligamento falciforme.
+Left medial segment of liver (IV)|Fica entre o ligamento falciforme e o plano da veia hepática média. Inclui o lobo quadrado.
+Anterior medial segment of liver (V)|Segmento inferior e anterior do fígado direito, próximo da vesícula biliar.
+Anterior lateral segment of liver (VI)|Segmento inferior e posterior do fígado direito, próximo do rim direito.
+Posterior lateral segment of liver (VII)|Segmento superior e posterior do fígado direito, junto ao diafragma.
+Posterior medial segment of liver (VIII)|Segmento superior e anterior do fígado direito, sob a cúpula do diafragma.
+Left coronary leaflet|Válvula esquerda da valva da aorta. A artéria coronária esquerda sai do seio logo acima dela.
+Right coronary leaflet|Válvula direita da valva da aorta. A artéria coronária direita sai do seio logo acima dela.
+Non-coronary leaflet|Válvula posterior da valva da aorta. Nenhuma coronária costuma sair do seio correspondente.
+Anterior semilunar leaflet of pulmonary valve|Uma das três válvulas da valva do tronco pulmonar, voltada para a frente. Impede o retorno de sangue ao ventrículo direito.
+Left semilunar leaflet of pulmonary valve|Válvula esquerda da valva do tronco pulmonar. Impede o retorno de sangue ao ventrículo direito.
+Right semilunar leaflet of pulmonary valve|Válvula direita da valva do tronco pulmonar. Impede o retorno de sangue ao ventrículo direito.
+Inferior leaflet of right atrioventricular valve|Válvula inferior da tricúspide, também chamada de posterior. Presa por cordas tendíneas aos músculos papilares.
+Septal leaflet of right atrioventricular valve|Válvula da tricúspide voltada para o septo interventricular. Sua base fica próxima do feixe de condução do coração.
+Posterior leaflet of left atrioventricular valve|Válvula posterior da mitral. Ocupa a maior parte do contorno do anel e se fecha contra a válvula anterior.
+Anterior papillary muscle of right ventricle|Maior músculo papilar do ventrículo direito. Recebe a trabécula septomarginal, com parte do sistema de condução.
+Inferior papillary muscle of right ventricle|Prende cordas tendíneas das válvulas inferior e septal da tricúspide e evita que elas virem para o átrio.
+Septal papillary muscle of right ventricle|Músculo papilar pequeno, no septo. Prende cordas das válvulas anterior e septal da tricúspide.
+Inferior papillary muscle of left ventricle|Prende cordas das duas válvulas da mitral. Costuma ter uma só fonte de sangue, por isso é mais sujeito a romper no infarto.
+Right lobe of thymus|Lobo direito do timo, atrás do esterno. Nele amadurecem os linfócitos T. É grande na infância e vira gordura aos poucos no adulto.
+Left lobe of thymus|Lobo esquerdo do timo, atrás do esterno. Nele amadurecem os linfócitos T. É grande na infância e vira gordura aos poucos no adulto.
+Palatine tonsil|Tecido linfoide na lateral da orofaringe, a "amígdala". Participa da defesa contra microrganismos que entram pela boca.
+First rib|A mais curta, larga e curva. Tem sulcos para a artéria e a veia subclávias, e o músculo escaleno anterior se insere entre eles.
+Second rib|Articula-se à frente com o ângulo do esterno. É a referência para contar as costelas.
+Third rib|Costela verdadeira: sua cartilagem chega direto ao esterno.
+Fourth rib|Costela verdadeira. No homem, o mamilo costuma ficar no 4º espaço intercostal, logo abaixo dela.
+Fifth rib|Costela verdadeira. O 5º espaço intercostal, logo abaixo, é onde se costuma sentir a ponta do coração.
+Sixth rib|Costela verdadeira: sua cartilagem chega direto ao esterno.
+Seventh rib|Última costela verdadeira e, em geral, a mais longa.
+Eighth rib|Costela falsa: sua cartilagem se une à da 7ª.
+Ninth rib|Costela falsa: sua cartilagem se une à da 8ª. À esquerda, fica sobre o baço.
+Tenth rib|Costela falsa, com uma só face articular na cabeça. À esquerda, fica sobre o baço.
+Eleventh rib|Costela flutuante: curta, sem ligação com o esterno. Fica próxima do rim.
+Twelfth rib|Costela flutuante, a mais curta junto com a primeira. É referência para o acesso cirúrgico ao rim.
+Costal cartilage of first rib|Une a 1ª costela ao manúbrio do esterno por cartilagem, sem cavidade articular. Dá elasticidade à caixa torácica.
+Costal cartilage of second rib|Articula-se com o manúbrio e o corpo do esterno, na altura do ângulo do esterno. Dá elasticidade à caixa torácica.
+Costal cartilage of third rib|Articula-se com o corpo do esterno. Dá elasticidade à caixa torácica.
+Costal cartilage of fourth rib|Articula-se com o corpo do esterno. Dá elasticidade à caixa torácica.
+Costal cartilage of fifth rib|Articula-se com o corpo do esterno. Dá elasticidade à caixa torácica.
+Costal cartilage of sixth rib|Articula-se com a parte inferior do corpo do esterno. Dá elasticidade à caixa torácica.
+Costal cartilage of seventh rib|Articula-se com a junção do corpo do esterno com o processo xifoide. Dá elasticidade à caixa torácica.
+Costal cartilage of eighth rib|Une-se à cartilagem da 7ª costela e participa do arco costal. Dá elasticidade à caixa torácica.
+Costal cartilage of ninth rib|Une-se à cartilagem da 8ª costela e participa do arco costal. Dá elasticidade à caixa torácica.
+Costal cartilage of tenth rib|Une-se à cartilagem da 9ª costela e forma a parte mais baixa do arco costal. Dá elasticidade à caixa torácica.
+Vertebra C3|Vértebra cervical típica, na altura do osso hioide. Tem corpo pequeno, processo espinhoso bífido e forames para as artérias vertebrais.
+Vertebra C4|Vértebra cervical típica, na altura da borda superior da cartilagem tireoide. A carótida comum costuma se dividir nesse nível.
+Vertebra C5|Vértebra cervical típica, em uma das regiões de maior movimento do pescoço. O disco C5–C6 é um dos que mais se desgastam.
+Vertebra C6|Seu tubérculo carótico serve de referência para a artéria carótida comum. Marca o fim da laringe e o início da traqueia e do esôfago.
+Vertebra C7|Vértebra proeminente: o processo espinhoso longo é fácil de palpar na base do pescoço e ajuda a contar as vértebras.
+Vertebra T1|Tem face articular completa para a 1ª costela e meia face para a 2ª. O processo espinhoso é quase horizontal.
+Vertebra T2|Vértebra torácica típica. A incisura jugular do esterno fica na altura de T2 a T3.
+Vertebra T3|Vértebra torácica típica. A raiz da espinha da escápula fica nesse nível.
+Vertebra T4|O plano entre T4 e T5 passa pelo ângulo do esterno, pelo arco da aorta e pela bifurcação da traqueia.
+Vertebra T5|Vértebra torácica típica. A parte torácica da aorta começa perto desse nível, à esquerda.
+Vertebra T6|Vértebra torácica típica, com processo espinhoso longo e inclinado para baixo, que cobre a vértebra seguinte.
+Vertebra T7|Vértebra torácica típica. O ângulo inferior da escápula fica nesse nível.
+Vertebra T8|A veia cava inferior atravessa o diafragma na altura de T8.
+Vertebra T9|Fica na altura do processo xifoide. Articula-se com a 9ª costela e, em geral, com a 10ª.
+Vertebra T10|O esôfago e os nervos vagos atravessam o diafragma na altura de T10. Costuma ter face articular só para a 10ª costela.
+Vertebra T11|Tem uma só face articular, para a 11ª costela, e nenhuma no processo transverso.
+Vertebra T12|Vértebra de transição para a região lombar. A aorta passa atrás do diafragma nesse nível. É local comum de fratura por compressão.
+Vertebra L1|A medula espinal do adulto costuma terminar entre L1 e L2. O plano transpilórico passa por aqui.
+Vertebra L2|Abaixo dela, o canal vertebral contém a cauda equina, e não mais a medula, na maioria dos adultos.
+Vertebra L3|Vértebra lombar central, com os processos transversos mais longos. Costuma ficar na altura do umbigo ou logo acima.
+Vertebra L4|A linha entre as cristas ilíacas passa nesse nível e orienta a punção lombar. A aorta se divide à sua frente.
+Vertebra L5|Maior vértebra, que transmite o peso do tronco ao sacro. É local comum de espondilolistese.
+Proximal phalanx of first finger of hand|Falange da base do polegar. Articula-se com o 1º metacarpal e com a falange distal. O polegar só tem duas falanges.
+Distal phalanx of first finger of hand|Falange da ponta do polegar; sustenta a unha. Recebe o tendão do flexor longo do polegar e o do extensor longo do polegar.
+Proximal phalanx of first finger of foot|Falange da base do hálux. Articula-se com o 1º metatarsal e com a falange distal. O hálux só tem duas falanges e suporta muito peso no passo.
+Distal phalanx of first finger of foot|Falange da ponta do hálux; sustenta a unha. Recebe o tendão do flexor longo do hálux e o do extensor longo do hálux.
+Proximal phalanx of second finger of hand|Falange da base do indicador. Articula-se com o 2º metacarpal e com a falange média.
+Distal phalanx of second finger of hand|Falange da ponta do indicador; sustenta a unha. Recebe o tendão do flexor profundo dos dedos.
+Middle phalanx of second finger of hand|Falange do meio do indicador. Recebe os dois feixes do tendão do flexor superficial dos dedos.
+Proximal phalanx of second finger of foot|Falange da base do 2º dedo do pé. Articula-se com o 2º metatarsal e com a falange média.
+Distal phalanx of second finger of foot|Falange da ponta do 2º dedo do pé; sustenta a unha. Recebe o tendão do flexor longo dos dedos.
+Middle phalanx of second finger of foot|Falange do meio do 2º dedo do pé. Recebe o tendão do flexor curto dos dedos.
+Proximal phalanx of third finger of hand|Falange da base do dedo médio. Articula-se com o 3º metacarpal e com a falange média.
+Distal phalanx of third finger of hand|Falange da ponta do dedo médio; sustenta a unha. Recebe o tendão do flexor profundo dos dedos.
+Middle phalanx of third finger of hand|Falange do meio do dedo médio. Recebe os dois feixes do tendão do flexor superficial dos dedos.
+Proximal phalanx of third finger of foot|Falange da base do 3º dedo do pé. Articula-se com o 3º metatarsal e com a falange média.
+Distal phalanx of third finger of foot|Falange da ponta do 3º dedo do pé; sustenta a unha. Recebe o tendão do flexor longo dos dedos.
+Middle phalanx of third finger of foot|Falange do meio do 3º dedo do pé. Recebe o tendão do flexor curto dos dedos.
+Proximal phalanx of fourth finger of hand|Falange da base do dedo anular. Articula-se com o 4º metacarpal e com a falange média.
+Distal phalanx of fourth finger of hand|Falange da ponta do dedo anular; sustenta a unha. Recebe o tendão do flexor profundo dos dedos.
+Middle phalanx of fourth finger of hand|Falange do meio do dedo anular. Recebe os dois feixes do tendão do flexor superficial dos dedos.
+Proximal phalanx of fourth finger of foot|Falange da base do 4º dedo do pé. Articula-se com o 4º metatarsal e com a falange média.
+Distal phalanx of fourth finger of foot|Falange da ponta do 4º dedo do pé; sustenta a unha. Recebe o tendão do flexor longo dos dedos.
+Middle phalanx of fourth finger of foot|Falange do meio do 4º dedo do pé. Recebe o tendão do flexor curto dos dedos.
+Proximal phalanx of fifth finger of hand|Falange da base do dedo mínimo. Articula-se com o 5º metacarpal e com a falange média.
+Distal phalanx of fifth finger of hand|Falange da ponta do dedo mínimo; sustenta a unha. Recebe o tendão do flexor profundo dos dedos.
+Middle phalanx of fifth finger of hand|Falange do meio do dedo mínimo. Recebe os dois feixes do tendão do flexor superficial dos dedos.
+Proximal phalanx of fifth finger of foot|Falange da base do 5º dedo do pé. Articula-se com o 5º metatarsal e com a falange média.
+Distal phalanx of fifth finger of foot|Falange da ponta do 5º dedo do pé; sustenta a unha. Recebe o tendão do flexor longo dos dedos. Pode estar fundida à falange média.
+Middle phalanx of fifth finger of foot|Falange do meio do 5º dedo do pé. É curta e muitas vezes fundida à distal. Recebe o tendão do flexor curto dos dedos, quando ele chega a este dedo.
+Apical segmental bronchus of right lung (BI)|Leva ar ao ápice do lobo superior do pulmão direito.
+Posterior segmental bronchus of right lung (BII)|Leva ar ao segmento posterior do lobo superior do pulmão direito. Com a pessoa deitada de costas, é um dos destinos de material aspirado.
+Anterior segmental bronchus of right lung (BIII)|Leva ar ao segmento anterior do lobo superior do pulmão direito.
+Lateral segmental bronchus of right lung (BIV)|Leva ar ao segmento lateral do lobo médio.
+Medial segmental bronchus of right lung (BV)|Leva ar ao segmento medial do lobo médio, ao lado do coração.
+Superior segmental bronchus of right lung (BVI)|Leva ar ao segmento superior do lobo inferior do pulmão direito. Sai para trás; com a pessoa deitada de costas, é um dos destinos mais comuns de material aspirado.
+Medial basal segmental bronchus of right lung (BVII)|Leva ar ao segmento basilar medial do lobo inferior do pulmão direito.
+Anterior basal segmental bronchus of right lung (BVIII)|Leva ar ao segmento basilar anterior do lobo inferior do pulmão direito.
+Lateral basal segmental bronchus of right lung (BIX)|Leva ar ao segmento basilar lateral do lobo inferior do pulmão direito.
+Posterior basal segmental bronchus of right lung (BX)|Leva ar ao segmento basilar posterior do lobo inferior do pulmão direito. É destino comum de material aspirado com a pessoa sentada.
+Apicoposterior segmental bronchus of left lung (BI+BII)|Leva ar ao segmento apicoposterior do lobo superior do pulmão esquerdo. No esquerdo, os ramos apical e posterior costumam sair de um tronco comum.
+Anterior segmental bronchus of left lung (BIII)|Leva ar ao segmento anterior do lobo superior do pulmão esquerdo.
+Superior lingular segmental bronchus of left lung (BIV)|Leva ar ao segmento lingular superior, no pulmão esquerdo.
+Inferior lingular segmental bronchus of left lung (BV)|Leva ar ao segmento lingular inferior, no pulmão esquerdo, ao lado do coração.
+Superior segmental bronchus of left lung (BVI)|Leva ar ao segmento superior do lobo inferior do pulmão esquerdo.
+Medial basal segmental bronchus of left lung (BVII)|Leva ar ao segmento basilar medial do lobo inferior do pulmão esquerdo. Muitas vezes sai junto com o basilar anterior.
+Anteromedial basal segmental bronchus of left lung|Leva ar aos segmentos basilares anterior e medial do lobo inferior do pulmão esquerdo. É o tronco comum dos dois ramos.
+Anterior basal segmental bronchus of left lung (BVIII)|Leva ar ao segmento basilar anterior do lobo inferior do pulmão esquerdo.
+Lateral basal segmental bronchus of left lung (BIX)|Leva ar ao segmento basilar lateral do lobo inferior do pulmão esquerdo.
+Posterior basal segmental bronchus of left lung (BX)|Leva ar ao segmento basilar posterior do lobo inferior do pulmão esquerdo.
