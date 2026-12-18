@@ -19,13 +19,15 @@
 
 | | |
 |---|---|
-| **Dissecar** | Retire uma peça com um toque, ou desça da pele ao osso com um controle só. Há desfazer. |
-| **Isolar e destacar** | Veja uma estrutura sozinha ou com o resto do corpo transparente. |
-| **Saber mais** | Nome em português e em latim, função, origem, inserção e nervos. |
-| **Cortar** | Passe um plano de corte pelo corpo e olhe por dentro. |
-| **Expandir** | Afaste as peças sem perder a posição de cada uma. |
+| **Dissecar** | Desça da pele ao osso, uma camada por vez, ou oculte peça por peça. Há desfazer e refazer. |
+| **Isolar, destacar e deixar transparente** | Em uma estrutura ou em várias ao mesmo tempo. |
+| **Saber mais** | Nome em português, latim ou inglês, função, origem, inserção e nervos. A ficha nunca cobre a estrutura. |
+| **Cortar e expandir** | Passe um plano de corte pelo corpo ou afaste as peças. |
+| **Vistas e regiões** | Frente, costas, lados, de cima e de baixo, e atalhos para cada região. |
+| **Notas e desenho** | Escreva sobre uma estrutura ou risque por cima do corpo e salve a imagem. |
+| **Testar o que sabe** | Dez perguntas sobre o que está na tela: achar no corpo ou dizer o nome. |
 | **Salvar** | Guarde um corpo com nome, estrutura e problema avaliado, e abra de novo depois. |
-| **Buscar** | Aceita erro de digitação e falta de acento. |
+| **Buscar** | Aceita falta de acento e parte do nome. |
 | **Trocar o corpo** | Masculino ou feminino, com mamas, útero, tubas, ovários e vagina. |
 | **Tratar** | 14 próteses, órteses e tratamentos dentários, colocados no lado que você escolher. |
 | **Cirurgia** | Demonstração em 7 passos da descompressão aberta do túnel do carpo. |
@@ -79,7 +81,7 @@ flowchart LR
 
 | Pasta | O que tem |
 |---|---|
-| `site/` | O atlas pronto para abrir: `index.html`, `app.js`, modelos e dados |
+| `site/` | O atlas pronto para abrir: `index.html`, modelos, dados e o código (`app.js`, `ferramentas.js`, `corpos.js`, `icones.js`) |
 | `site/modelo/leve` e `f-leve` | Modelos para celular, masculino e feminino, cerca de 8 MB cada |
 | `site/modelo/alta` e `f-alta` | Modelos para PC, cerca de 15 MB cada |
 | `banco/` | Esquema e dados do PostgreSQL |

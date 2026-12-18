@@ -1,93 +1,95 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Atlas de anatomia 3D</title>
 <meta name="claude:search" content="Atlas de anatomia 3D do corpo humano inteiro, em português. A pessoa gira o corpo, toca em ossos, músculos, vasos, nervos e órgãos, destaca, isola, retira camadas da pele ao osso, corta, expande e acompanha uma demonstração pré-cirúrgica do túnel do carpo. Tela cheia com fundo preto, parecido com Complete Anatomy ou Visible Body.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta name="theme-color" content="#000000">
 <meta name="modelo" content="modelo/{q}/{g}.glb">
 <meta name="conta" content="">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light;--campo:#175c5a;--fundo:#000;--painel:#fff;--tinta:#10292b;--fraco:#51686a;--linha:#d5e0df;--realce:#ffcf33;--acao:#0f5a58}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.5 "Albert Sans",system-ui,sans-serif;overflow:hidden}
-button,input,select{font:inherit;color:inherit}
-button{min-height:44px;border:1px solid var(--linha);background:#fff;border-radius:10px;padding:0 14px;cursor:pointer;font-weight:600}
-button:hover{border-color:var(--acao)}button:disabled{opacity:.45;cursor:default}
-button[aria-pressed=true],button[aria-selected=true]{background:var(--acao);border-color:var(--acao);color:#fff}
-:focus-visible{outline:3px solid var(--realce);outline-offset:2px}
-input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--acao)}
-h1,h2,p{margin:0}[hidden]{display:none!important}
-#tela{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
-.painel{position:absolute;background:var(--painel);border-radius:16px;box-shadow:0 6px 24px #0005}
+:root{color-scheme:dark;--fundo:#000;--painel:#15181a;--chapa:#22272a;--tinta:#f1f5f4;--fraco:#a9b5b4;--linha:#343b3e;--acao:#66dcc0;--sobre:#04201b;--ruim:#ff9a8c;--m:8px;--topo:60px}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:15px/1.45 "Albert Sans",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}h1,h2,p,dl,dd{margin:0}[hidden]{display:none!important}
+button{min-height:44px;border:0;background:var(--chapa);border-radius:11px;padding:0 13px;cursor:pointer;font-weight:600}button:disabled{opacity:.38;cursor:default}
+@media(hover:hover){button:not(:disabled):hover{background:#30373a}}
+button[aria-pressed=true],button[aria-selected=true],.forte,button.forte:hover{background:var(--acao)!important;color:var(--sobre)}
+:focus-visible{outline:3px solid #ffcf33;outline-offset:2px}
+select,input:not([type=range],[type=checkbox]),textarea{height:44px;border:1px solid var(--linha);border-radius:11px;background:var(--chapa);padding:0 10px;font-size:16px;width:100%}textarea{height:auto;padding:9px 12px;resize:vertical}::placeholder{color:var(--fraco);opacity:1}
+input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--acao)}a{color:var(--acao)}
+svg.i{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.q{width:44px;padding:0;display:grid;place-items:center}
+#tela,#papel{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}#papel{cursor:crosshair}
+.painel{position:absolute;background:color-mix(in srgb,var(--painel) 94%,transparent);border:1px solid var(--linha);border-radius:16px}
+/* topo: menu, busca ou nome da estrutura, salvos */
+#topo{position:absolute;top:var(--m);left:var(--m);right:var(--m);display:flex;gap:6px;align-items:start;z-index:3;pointer-events:none}#topo>*{pointer-events:auto}
+#topo>.q{background:var(--painel);border:1px solid var(--linha);height:48px;width:48px}
+#busca{position:relative;flex:1;max-width:400px}#q{height:48px;background:var(--painel);border-radius:14px;padding:0 14px}
+#achados{top:54px;left:0;right:0;max-height:44dvh;overflow:auto;padding:6px}#achados button{display:block;width:100%;text-align:left;background:none;padding:7px 10px;line-height:1.25}#achados small{display:block;font-weight:400;color:var(--fraco);font-size:14px;font-style:italic}#achados p{padding:8px 10px}
+#ficha{position:relative;flex:1;max-width:400px;display:flex;min-height:48px}#fAbre{flex:1;display:flex;align-items:center;gap:8px;text-align:left;background:none;padding:5px 4px 5px 13px;line-height:1.2}#fAbre>span{flex:1}#fAbre h1{font-size:16px;line-height:1.18;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#fAbre em{display:block;color:var(--fraco);font-weight:400;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#fAbre svg{transition:transform .2s}#fAbre[aria-expanded=true] svg{transform:rotate(180deg)}#fechar{background:none;height:auto}
+#texto{top:calc(var(--topo) + 2px);left:62px;right:var(--m);max-height:29dvh;overflow:auto;padding:10px 14px 12px;z-index:2;overscroll-behavior:contain}
+#texto dt{font-weight:700;margin-top:7px}#texto dl>:first-child{margin-top:0}#texto .r{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}#texto .r button{min-height:36px;padding:0 11px;font-weight:500;line-height:1.2;text-align:left}#texto .n{font-size:13px;color:var(--fraco);margin-top:9px}
+#lados{display:flex;gap:4px;margin-bottom:9px}#lados button{flex:1;min-height:36px;padding:0 4px;font-size:14px}
+/* ferramentas à esquerda */
+#trilho{position:absolute;left:var(--m);top:calc(var(--topo) + 2px);display:flex;flex-direction:column;padding:2px;z-index:2}#trilho button{background:none}
+/* parte de baixo */
+#doca{left:var(--m);right:var(--m);bottom:var(--m);padding:5px 6px;z-index:2}
+#usos{display:flex;gap:3px}#usos button{flex:1 1 auto;min-height:50px;padding:5px 3px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:12px;font-weight:500;line-height:1.1;background:none}
+.modo{display:flex;align-items:center;gap:6px;min-height:44px;margin:4px 0}.modo .v{flex:1}.modo .v span{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600}.modo .v input{height:24px;display:block}
+#pCx{flex:1;text-align:center;line-height:1.15;font-weight:600}#pCx small,#cTit small{display:block;color:var(--fraco);font-size:13px;font-weight:400}
+#mTra #tSel{flex:2}#mTra #tLado{flex:1}#plano{width:128px}#cTit{flex:1;text-align:center;font-weight:600;line-height:1.2}
+#abas{display:flex;gap:3px;border-top:1px solid var(--linha);padding-top:5px}#abas button{flex:1 1 auto;min-height:38px;padding:0 4px;font-size:14px;background:none}
+/* folhas: no celular ocupam o lugar da doca, e o corpo continua livre em cima */
+.folha{left:var(--m);right:var(--m);bottom:var(--m);max-height:42dvh;overflow:auto;padding:0 14px 14px;z-index:3;overscroll-behavior:contain}.folha.alta{max-height:calc(100dvh - 70px)}
+.cab{position:sticky;top:0;display:flex;align-items:center;gap:8px;background:var(--painel);margin:0 -14px 4px;padding:5px 5px 5px 14px;z-index:1}.cab h2{flex:1;font-size:18px}.cab button{background:none}.folha h3{font-size:15px;margin:12px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:40px}
+#sis label,.liga{display:flex;align-items:center;gap:10px;min-height:42px;border-top:1px solid var(--linha)}#sis input,.liga input{width:21px;height:21px;accent-color:var(--acao)}#sis i{width:13px;height:13px;border-radius:50%}#sis span,.liga span{flex:1}#sis b{font-weight:500;color:var(--fraco)}#sis{margin-top:10px}
+#cred{font-size:13px;color:var(--fraco);border-top:1px solid var(--linha);padding-top:10px;margin-top:8px}
+#corpos form,#corpos li,.pe{display:flex;flex-direction:column;gap:8px}#corpos h2{font-size:17px}#corpos>*+*{margin-top:10px}.campo{display:flex;flex-direction:column;gap:3px}.campo span{font-weight:600}.campo input:read-only{background:none}
+.folha small,.folha .n{color:var(--fraco);font-size:14px}.folha ul{list-style:none;padding:0;margin:10px 0 0}.folha li{border-top:1px solid var(--linha);padding:9px 0}#corpos li{gap:2px}#corpos li .chips{margin-top:6px}.folha li p{overflow-wrap:anywhere}#corpos li.atual b::after{content:" (aberto)";font-weight:500;color:var(--acao)}.perigo{color:var(--ruim)}
+.botao{display:grid;place-items:center;min-height:44px;background:var(--chapa);border-radius:11px;font-weight:600;text-decoration:none;color:inherit}.pe{border-top:1px solid var(--linha);padding-top:10px}.recado{padding:9px 12px;border-radius:10px;background:#123a33}.recado.ruim{background:#4a1c17;color:#ffd9d3}
+#notas li button{display:block;width:100%;text-align:left;background:none;padding:4px 0;min-height:0}
+#desenho .fila{display:flex;gap:6px;align-items:center}#desenho .cor{width:40px;min-height:40px;padding:0;border-radius:50%;border:3px solid #0000}#desenho .cor[aria-pressed=true]{border-color:#fff}#desenho .fila+.fila{margin-top:8px}#desenho .fila .botaoT{flex:1}
+#teste .ops{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}#teste .ops button{line-height:1.2;padding:6px 8px;min-height:48px}#teste .certa{background:#1c6b58!important;opacity:1}#teste .errada{background:#7b2a22!important;opacity:1}#tPerg{font-size:17px;font-weight:600;line-height:1.3}
+#aviso{position:absolute;top:calc(var(--topo) + 6px);left:62px;max-width:calc(100% - 70px);background:#123a33;border-radius:11px;padding:8px 12px;font-size:14px;z-index:4;pointer-events:none}
+#volta{position:absolute;right:var(--m);bottom:var(--m);z-index:3;display:none;align-items:center;gap:8px;background:var(--painel);border:1px solid var(--linha)}
+#rotulos{position:absolute;inset:0;overflow:hidden;pointer-events:none}#rotulos div{position:absolute;left:0;top:0;padding:2px 8px;border-radius:8px;background:#ffcf33;color:#1b1500;font-weight:600;font-size:13px;white-space:nowrap}#rotulos svg{position:absolute;inset:0;width:100%;height:100%}#rotulos .p{background:#8ff0d2}
+#carga{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:24px;z-index:5;background:#000}#carga h1{font-size:32px;line-height:1.05}#carga progress{width:min(300px,70vw);height:10px;accent-color:var(--acao);justify-self:center}
+/* enquanto a pessoa gira o corpo, textos e folhas clareiam */
+#texto,.folha{transition:opacity .18s}body.mexe #texto,body.mexe .folha{opacity:.22}
+body.limpa :is(#topo,#trilho,#doca,#texto,.folha,#aviso){display:none}body.limpa #volta{display:flex}
+body.cir #usos,body.prova :is(#topo,#texto,#trilho){display:none}
+@media(max-width:859px){body.comfolha #doca,body.lendo :is(.modo,#abas),body.lendoT :is(#usos,#abas){display:none}}
+@media(min-width:860px){:root{--m:12px}#doca{left:50%;right:auto;width:600px;transform:translateX(-50%)}.folha{left:auto;bottom:auto;top:calc(var(--topo) + 2px);width:316px;max-height:calc(100dvh - 84px)}#texto{left:70px;right:auto;width:340px;max-height:calc(100dvh - 250px)}#salvosB{margin-left:auto}#usos button{font-size:13px}#usos{gap:6px}}
+@media(min-width:860px) and (max-width:1270px){.folha{max-height:calc(100dvh - 250px)}}
+/* celular deitado: controles à direita */
+@media(max-width:859px) and (max-height:520px) and (orientation:landscape){#doca,.folha{left:auto;width:344px}.folha{max-height:calc(100dvh - 16px)}#topo{right:360px}#trilho{flex-direction:row;top:auto;bottom:var(--m)}#texto{left:var(--m);right:360px;max-height:40dvh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<canvas id="tela" aria-label="Modelo 3D do corpo humano"></canvas>
+<canvas id="tela" aria-label="Modelo 3D do corpo humano"></canvas><canvas id="papel" hidden></canvas>
 <div id="rotulos" aria-hidden="true"><svg id="fios"></svg></div>
-
-<style>
-#topo{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;align-items:start;pointer-events:none}
-#topo>*{pointer-events:auto}
-#busca{position:relative;flex:1;max-width:420px}
-#q{width:100%;height:48px;border:0;border-radius:14px;padding:0 16px;background:#fff;box-shadow:0 6px 24px #0005;font-size:16px}
-#achados{position:absolute;top:54px;left:0;right:0;max-height:46vh;overflow:auto;padding:6px;z-index:3}
-#achados button{display:block;width:100%;text-align:left;border:0;padding:8px 10px;line-height:1.25}
-#achados small{display:block;font-weight:400;color:var(--fraco);font-size:14px;font-style:italic}
-#bCam,#bCorpos{height:48px;padding:0 12px;border:0;border-radius:14px;box-shadow:0 6px 24px #0005}
-#camadas,#corpos{top:70px;right:12px;width:min(320px,calc(100% - 24px));max-height:calc(100% - 270px);overflow:auto;padding:14px 16px;z-index:2}
-#camadas h2{font-size:18px;margin-bottom:6px}
-#camadas label{display:flex;align-items:center;gap:10px;min-height:44px;border-top:1px solid var(--linha)}
-#camadas input{width:22px;height:22px;accent-color:var(--acao)}#camadas i{width:14px;height:14px;border-radius:50%}
-#camadas span{flex:1}#camadas b{font-weight:500;color:var(--fraco)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.chips button{padding:0 11px;font-size:15px}
-#corpos{max-height:calc(100% - 82px);z-index:4}#corpos h2{font-size:18px;margin:4px 0 8px}#corpos form,#corpos li,.pe{display:flex;flex-direction:column;gap:8px}#corpos form+*,#corpos>*+*{margin-top:10px}
-.campo{display:flex;flex-direction:column;gap:3px}.campo span{font-weight:600}.campo input,.campo textarea{width:100%;font:inherit;font-size:16px;border:1px solid #7f9694;border-radius:10px;padding:9px 12px;background:#fff;color:inherit;resize:vertical}.campo input:read-only{background:#eef3f2;border-color:var(--linha)}
-#corpos small,#corpos .n{color:var(--fraco);font-size:14px}#corpos ul{list-style:none;padding:0;margin:10px 0 0}#corpos li{border-top:1px solid var(--linha);padding:10px 0;gap:2px}#corpos li .chips{margin:6px 0 0}#corpos li p{overflow-wrap:anywhere}#corpos li.atual b::after{content:" (aberto)";font-weight:500;color:var(--acao)}
-#corpos .forte{background:var(--acao);border-color:var(--acao);color:#fff}#corpos .perigo{color:#a0221b}.botao{display:grid;place-items:center;min-height:44px;border:1px solid var(--linha);border-radius:10px;font-weight:600;text-decoration:none;color:inherit}
-.pe{border-top:1px solid var(--linha);padding-top:10px}.recado{padding:9px 12px;border-radius:10px;background:#dff1ec}.recado.ruim{background:#fbe3df;color:#7c1a14}
-#aviso{position:absolute;top:70px;left:12px;background:#24403f;color:#fff;border-radius:10px;padding:8px 12px;font-size:14px;max-width:calc(100% - 24px)}
-#lados{display:flex;gap:6px;margin-top:8px}#lados button{flex:1;padding:0 6px;font-size:14px}
-#cred{font-size:14px;color:var(--fraco);border-top:1px solid var(--linha);padding-top:10px}#cred a{color:var(--acao)}
-</style>
-<div id="topo"><div id="busca"><input id="q" type="search" placeholder="Buscar estrutura" aria-label="Buscar estrutura" autocomplete="off"><div id="achados" class="painel" hidden></div></div><button id="bCam" aria-pressed="false">Corpo</button><button id="bCorpos" aria-pressed="false" hidden>Salvos</button></div>
+<div id="topo"><button class="q" id="bMenu" data-p="menu" data-i="menu" aria-label="Menu"></button>
+<div id="busca"><input id="q" type="search" placeholder="Buscar estrutura" aria-label="Buscar estrutura" autocomplete="off"><div id="achados" class="painel" hidden></div></div>
+<section id="ficha" class="painel" hidden aria-live="polite"><button id="fAbre" aria-expanded="false" aria-controls="texto"><span><h1 id="fNome"></h1><em id="fLat"></em></span><i data-i="seta"></i></button><button id="fechar" class="q" data-i="x" aria-label="Fechar"></button></section>
+<button class="q" id="salvosB" data-p="corposF" data-i="salvo" aria-label="Corpos salvos" hidden></button></div>
+<section id="texto" class="painel" aria-label="Sobre a estrutura" hidden></section>
 <div id="aviso" role="status" hidden></div>
-<section id="corpos" class="painel" aria-label="Corpos salvos" hidden></section>
-<section id="camadas" class="painel" hidden><h2>Corpo</h2><div class="chips"><button id="sM" aria-pressed="true">Masculino</button><button id="sF" aria-pressed="false">Feminino</button></div><h2>Ir para</h2><div id="ir" class="chips"></div><h2>Sistemas visíveis</h2><div class="chips"><button id="tTodos">Mostrar todos</button><button id="tNada">Só ossos</button></div><div id="sis"></div><label><input type="checkbox" id="hd"><span>Alta definição (PC)</span></label>
-<p id="cred">Modelo: <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a>, CC BY-SA 4.0, derivado de <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">BodyParts3D</a>, © DBCLS, CC BY 4.0. Os rins vêm do BodyParts3D. Geometria simplificada, recolorida e comprimida; retináculo dos flexores refeito. Textos em inglês: Wikipedia, CC BY-SA. Este modelo e este código seguem <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>. Próteses, órteses e aparelhos modelados pelo projeto, sem marca nem medida de fabricante. 3D com three.js (MIT). No corpo feminino, pele, mamas e órgãos da pelve vêm do <a href="https://doi.org/10.48539/HBM352.BTSQ.586">Human Reference Atlas</a>, de Kristen Browne e Heidi Schlehlein (HuBMAP), CC BY 4.0; as demais peças são as do corpo masculino, ajustadas ao esqueleto e à pele dela. Uso educacional: textos em rascunho, sem revisão de anatomista.</p></section>
-
-<style>
-#ficha{left:12px;right:12px;bottom:calc(var(--doca,168px) + 20px);padding:14px 16px;max-height:36vh;overflow:auto}
-#ficha header{display:flex;gap:8px;align-items:start}#ficha h1{font-size:21px;line-height:1.15;flex:1}
-#ficha em{color:var(--fraco);display:block}
-#fechar{min-width:44px;padding:0;margin:-6px -8px 0 0;border:0;font-size:22px}
-#acoes{display:flex;gap:6px;margin-top:10px}#acoes button{flex:1 1 auto;padding:0 8px;font-size:15px;white-space:nowrap}
-#texto{margin-top:12px;border-top:1px solid var(--linha);padding-top:10px}
-#texto dt{font-weight:700;margin-top:8px}#texto dl,#texto dd{margin:0}
-#texto .r{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}#texto .r button{font-size:15px;padding:0 12px;font-weight:500;line-height:1.2}
-#texto .n{font-size:14px;color:var(--fraco);margin-top:10px}
-#doca{left:12px;right:12px;bottom:12px;padding:8px 12px 10px}
-#abas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#abas button{border:0;padding:0 4px;font-size:15px}
-.modo{display:flex;align-items:center;gap:10px;margin-top:8px;min-height:72px}
-.modo .v{flex:1}.modo .v span{display:flex;justify-content:space-between;gap:8px;font-weight:600}
-.modo select{height:44px;border:1px solid var(--linha);border-radius:10px;background:#fff;padding:0 8px}
-#mTra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#mTra select{width:100%}#mTra #tSel{grid-column:1/-1}#tLado[hidden]+button{grid-column:1/-1}#mTra p{grid-column:1/-1;font-size:15px;line-height:1.4;max-height:26vh;overflow:auto}#tMais{color:var(--fraco)}#tMais:empty{display:none}
-#mCir{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
-#mCir h2{font-size:18px;line-height:1.2}#mCir p{font-size:16px;line-height:1.4}#mCir small{display:block;color:var(--fraco);font-size:14px}
-#rotulos div{position:absolute;left:0;top:0;padding:3px 9px;border-radius:8px;background:var(--realce);font-weight:600;font-size:14px;white-space:nowrap;pointer-events:none}
-#rotulos svg{position:absolute;inset:0;width:100%;height:100%}#rotulos .p{background:#8ff0d2}
-#rotulos{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-#carga{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;color:#fff;padding:24px}
-#carga h1{font-size:34px;line-height:1.05}#carga progress{width:min(300px,70vw);height:10px;accent-color:var(--realce);justify-self:center}
-@media(min-width:860px){#ficha{left:auto;right:12px;top:72px;bottom:auto;width:360px;max-height:calc(100% - 250px)}#camadas,#corpos{right:384px}#doca{left:50%;right:auto;width:680px;transform:translateX(-50%)}}
-@media(max-width:859px){body.cir #ficha,#pRot{display:none}#mCir p{font-size:15px}#mCir small{font-size:13px}#doca{padding:6px 10px 8px}#abas button{font-size:14px;padding:0 2px}}
-</style>
-<section id="ficha" class="painel" hidden aria-live="polite"><header><div style="flex:1"><h1 id="fNome"></h1><em id="fLat"></em></div><button id="fechar" aria-label="Fechar">×</button></header>
-<div id="lados" hidden></div><div id="acoes"><button id="aDes" aria-pressed="false">Destacar</button><button id="aIso" aria-pressed="false">Isolar</button><button id="aRet">Retirar</button><button id="aMais" aria-pressed="false">Saber mais</button></div><div id="texto" hidden></div></section>
-<section id="doca" class="painel"><div id="abas" role="tablist"><button role="tab" data-m="Dis" aria-selected="true">Dissecar</button><button role="tab" data-m="Cor" aria-selected="false">Cortar</button><button role="tab" data-m="Exp" aria-selected="false">Expandir</button><button role="tab" data-m="Tra" aria-selected="false">Tratar</button><button role="tab" data-m="Cir" aria-selected="false">Cirurgia</button></div>
-<div class="modo" id="mDis"><label class="v"><span><span id="pRot">Profundidade</span><b id="pNome">Músculos superficiais</b></span><input id="prof" type="range" min="0" max="8" step="1" value="3"></label><button id="desf" aria-label="Desfazer" title="Desfazer (Z)" disabled>↶</button><button id="rest">Restaurar</button></div>
-<div class="modo" id="mCor" hidden><select id="plano" aria-label="Plano de corte"><option value="y">Transversal</option><option value="x">Sagital</option><option value="z">Frontal</option></select><label class="v"><span>Posição do corte<b id="cNome">Sem corte</b></span><input id="corte" type="range" min="0" max="100" value="0"></label><button id="inv">Inverter</button></div>
+<nav id="trilho" class="painel" aria-label="Ferramentas"><button class="q" data-p="vistas" data-i="vistas" aria-label="Vistas e regiões" title="Vistas e regiões"></button><button class="q" data-p="camadas" data-i="sistemas" aria-label="Sistemas" title="Sistemas"></button><button class="q" data-p="notas" data-i="nota" aria-label="Notas" title="Notas"></button><button class="q" data-p="desenho" data-i="lapis" aria-label="Desenhar" title="Desenhar"></button><button class="q" data-p="teste" data-i="teste" aria-label="Testar o que sabe" title="Testar o que sabe"></button><button class="q" id="bLimpa" data-i="tela" aria-label="Esconder os menus" title="Esconder os menus"></button></nav>
+<section id="doca" class="painel"><div id="usos"><button id="aDes" aria-pressed="false" data-i="destacar">Destacar</button><button id="aVid" aria-pressed="false" data-i="vidro">Transparência</button><button id="aIso" aria-pressed="false" data-i="isolar">Isolar</button><button id="aRet" data-i="ocultar">Ocultar</button><button id="aCen" data-i="centrar">Centrar</button><button id="aVar" aria-pressed="false" data-i="varios">Vários</button></div>
+<div class="modo" id="mDis"><button class="q" id="pMais" data-i="menos" aria-label="Tirar uma camada"></button><div id="pCx" aria-live="polite"><span id="pNome">Músculos superficiais</span><small id="pNum"></small></div><button class="q" id="pMenos" data-i="mais" aria-label="Devolver uma camada"></button><button class="q" id="desf" data-i="desfazer" aria-label="Desfazer" title="Desfazer (Z)" disabled></button><button class="q" id="refa" data-i="refazer" aria-label="Refazer" title="Refazer (Y)" disabled></button><button class="q" id="rest" data-i="restaurar" aria-label="Restaurar o corpo" title="Restaurar o corpo"></button></div>
+<div class="modo" id="mCor" hidden><select id="plano" aria-label="Plano de corte"><option value="y">Transversal</option><option value="x">Sagital</option><option value="z">Frontal</option></select><label class="v"><span>Posição<b id="cNome">Sem corte</b></span><input id="corte" type="range" min="0" max="100" value="0"></label><button class="q" id="inv" data-i="inverter" aria-label="Ver a outra metade" title="Ver a outra metade"></button></div>
 <div class="modo" id="mExp" hidden><label class="v"><span>Afastar as estruturas<b id="eNome">0%</b></span><input id="expl" type="range" min="0" max="100" value="0"></label></div>
-<div class="modo" id="mTra" hidden><select id="tSel" aria-label="Prótese, órtese ou aparelho"><option value="">Escolher tratamento</option></select><select id="tLado" aria-label="Lado" hidden><option value="D">Direito</option><option value="E">Esquerdo</option><option value="A">Os dois</option></select><button id="tBot" disabled>Colocar</button><p id="tTxt"></p><p id="tMais"></p></div>
-<div class="modo" id="mCir" hidden><button id="ant" aria-label="Passo anterior">‹</button><div><small id="cPasso"></small><h2 id="cTit"></h2><p id="cTxt"></p><small id="cAv"></small></div><button id="prox" aria-label="Próximo passo">›</button></div></section>
+<div class="modo" id="mTra" hidden><select id="tSel" aria-label="Prótese, órtese ou aparelho"><option value="">Escolher tratamento</option></select><select id="tLado" aria-label="Lado" hidden><option value="D">Direito</option><option value="E">Esquerdo</option><option value="A">Os dois</option></select><button id="tBot" disabled>Colocar</button></div>
+<div class="modo" id="mCir" hidden><button class="q" id="ant" data-i="esq" aria-label="Passo anterior"></button><div id="cTit"></div><button class="q" id="prox" data-i="dir" aria-label="Próximo passo"></button></div>
+<div id="abas" role="tablist"><button role="tab" data-m="Dis" aria-selected="true">Dissecar</button><button role="tab" data-m="Cor" aria-selected="false">Cortar</button><button role="tab" data-m="Exp" aria-selected="false">Expandir</button><button role="tab" data-m="Tra" aria-selected="false">Tratar</button><button role="tab" data-m="Cir" aria-selected="false">Cirurgia</button></div></section>
+<section id="menu" class="painel folha" data-t="Menu" hidden><h3>Corpo</h3><div class="chips"><button id="sM" aria-pressed="true">Masculino</button><button id="sF" aria-pressed="false">Feminino</button></div><h3>Nomes em</h3><div class="chips" id="linguas"><button data-l="pt">Português</button><button data-l="la">Latim</button><button data-l="en">Inglês</button></div><h3>Imagem</h3><label class="liga"><input type="checkbox" id="hd"><span>Alta definição (PC)</span></label><p id="cred">Modelo: <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a>, CC BY-SA 4.0, derivado de <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">BodyParts3D</a>, © DBCLS, CC BY 4.0. Os rins vêm do BodyParts3D. Geometria simplificada, recolorida e comprimida; retináculo dos flexores refeito. Textos em inglês: Wikipedia, CC BY-SA. Este modelo e este código seguem <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>. Próteses, órteses e aparelhos modelados pelo projeto, sem marca nem medida de fabricante. 3D com three.js (MIT). No corpo feminino, pele, mamas e órgãos da pelve vêm do <a href="https://doi.org/10.48539/HBM352.BTSQ.586">Human Reference Atlas</a>, de Kristen Browne e Heidi Schlehlein (HuBMAP), CC BY 4.0; as demais peças são as do corpo masculino, ajustadas ao esqueleto e à pele dela. Uso educacional: textos em rascunho, sem revisão de anatomista.</p></section>
+<section id="vistas" class="painel folha" data-t="Vistas e regiões" hidden><h3>Girar para</h3><div class="chips" id="giros"></div><h3>Ir para</h3><div class="chips" id="ir"></div></section>
+<section id="camadas" class="painel folha" data-t="Sistemas visíveis" hidden><div class="chips"><button id="tTodos">Mostrar todos</button><button id="tNada">Só ossos</button></div><div id="sis"></div></section>
+<section id="notas" class="painel folha" data-t="Notas" hidden><div id="nCorpo"></div></section>
+<section id="corposF" class="painel folha" data-t="Corpos salvos" hidden><div id="corpos"></div></section>
+<section id="desenho" class="painel folha" data-t="Desenhar" hidden></section>
+<section id="teste" class="painel folha" data-t="Testar o que sabe" hidden><div id="tCorpo"></div></section>
+<button id="volta"><i data-i="olho"></i>Mostrar menus</button>
 <div id="carga"><h1>Atlas de anatomia 3D</h1><p id="cMsg">Carregando o modelo 3D</p><progress id="cBar" max="100" value="0"></progress></div>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <script type="module" src="app.js"></script>

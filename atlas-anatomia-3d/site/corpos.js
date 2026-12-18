@@ -11,7 +11,7 @@ async function api(metodo, rota, corpo) {
 }
 
 export async function iniciarCorpos(atlas) {
-  const painel = $('corpos'), bt = $('bCorpos'); let eu = null, opcoes = {}, lista = [], vista = 'lista', aberto = null;
+  const painel = $('corpos'); let eu = null, opcoes = {}, lista = [], vista = 'lista', aberto = null;
   const naConta = () => !!eu;
   const repo = {
     async listar() { lista = naConta() ? (await api('GET', '/corpos')).corpos : local.ler(); },
@@ -61,16 +61,15 @@ export async function iniciarCorpos(atlas) {
       return el('li', { className: atual ? 'atual' : '' }, el('b', { textContent: c.nome }), el('small', { textContent: [atlas.nome(c.estrutura), c.sexo === 'F' ? 'Feminino' : 'Masculino', new Date(c.atualizado).toLocaleDateString('pt-BR')].filter(Boolean).join(' · ') }), c.problema && el('p', { textContent: c.problema }),
         el('div', { className: 'chips' }, acao('Abrir', async () => { const t = await repo.abrir(c.id); if (!t) throw Error('Este corpo não está mais disponível.'); await atlas.aplicar(t.estado); aberto = c.id; desenhar(); if (innerWidth < 860) fechar(); }), atual && acao('Salvar alterações', async () => { await repo.mudar(c.id, { estado: atlas.estado() }); await atualizar(); dizer('Alterações salvas.'); }), acao('Editar dados', () => ir('editar:' + c.id)), apagar('Excluir', 'Confirmar', async () => { await repo.apagar(c.id); if (atual) aberto = null; await atualizar(); dizer('Corpo excluído.'); }))); });
     const doAparelho = naConta() ? local.ler() : [];
-    return [el('h2', { textContent: 'Corpos salvos' }), acao('Salvar este corpo', () => ir('salvar'), { className: 'forte' }), itens.length ? el('ul', {}, ...itens) : el('p', { className: 'n', textContent: 'Nenhum corpo salvo. Retire, isole ou corte o que quiser e salve para voltar depois.' }),
+    return [acao('Salvar este corpo', () => ir('salvar'), { className: 'forte' }), itens.length ? el('ul', {}, ...itens) : el('p', { className: 'n', textContent: 'Nenhum corpo salvo. Retire, isole ou corte o que quiser e salve para voltar depois.' }),
       doAparelho.length > 0 && acao(`Trazer ${doAparelho.length} ${doAparelho.length > 1 ? 'corpos' : 'corpo'} deste aparelho`, async () => { let resto = doAparelho; for (const c of doAparelho) { await repo.criar({ nome: c.nome, estrutura: c.estrutura, problema: c.problema, sexo: c.sexo, estado: c.estado }); local.por(resto = resto.filter(x => x.id !== c.id)); } await atualizar(); dizer('Corpos copiados para a conta.'); }),
       el('div', { className: 'pe' }, ...(naConta() ? [el('span', { textContent: eu.nome }), acao('Minha conta', () => ir('conta')), eu.papel === 'gestor' && el('a', { href: '/gestor', className: 'botao', textContent: 'Painel do gestor' }), acao('Sair', async () => { await api('POST', '/sair'); eu = null; aberto = null; await atualizar(); })] : [el('span', { textContent: 'Salvos só neste aparelho.' }), API && acao('Entrar ou criar conta', () => ir('entrar'))]))];
   }
   function desenhar() { painel.replaceChildren(...telas().filter(Boolean), recado); }
   async function atualizar() { try { await repo.listar(); } finally { desenhar(); } }
   async function depoisDeEntrar() { vista = 'lista'; aberto = null; await atualizar(); }
-  const fechar = () => { painel.hidden = true; bt.setAttribute('aria-pressed', false); };
-  const abrir = () => { $('camadas').hidden = true; $('bCam').setAttribute('aria-pressed', false); painel.hidden = false; bt.setAttribute('aria-pressed', true); desenhar(); };
-  bt.onclick = () => painel.hidden ? abrir() : fechar(); $('bCam').addEventListener('click', fechar); bt.hidden = false;
+  const fechar = () => atlas.folha(null), abrir = () => { atlas.folha('corposF'); desenhar(); };
+  $('salvosB').hidden = false;
 
   if (API) try { const r = await api('GET', '/eu'); eu = r.conta; opcoes = r.opcoes; } catch { /* sem servidor: segue só com o aparelho */ }
   const h = new URLSearchParams(location.hash.slice(1)); if (location.hash) history.replaceState(null, '', location.pathname);
