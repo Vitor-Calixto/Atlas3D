@@ -13,12 +13,15 @@
   <img alt="Licença CC BY-SA 4.0" src="https://img.shields.io/badge/licen%C3%A7a-CC%20BY--SA%204.0-b23a2e">
 </p>
 
+<p align="center"><img src="docs/inicio.jpg" alt="Tela inicial com cartões do corpo inteiro, da cabeça e do tronco, e o coração aberto sozinho"></p>
+
 <p align="center"><img src="docs/camadas.jpg" alt="Corpos masculino e feminino em várias profundidades: músculos, vasos e nervos, órgãos e ossos"></p>
 
 ## O que dá para fazer
 
 | | |
 |---|---|
+| **Começar pela tela inicial** | O corpo dividido em cabeça, tronco, braço e perna, e cada região por sistema. Todo cartão tem imagem e abre só aquela parte. |
 | **Dissecar** | Desça da pele ao osso, uma camada por vez, ou oculte peça por peça. Há desfazer e refazer. |
 | **Ver só uma estrutura** | Escolha em uma lista o coração, um músculo, um osso ou um nervo. Só ele fica na tela, e dá para girar, cortar e expandir. |
 | **Isolar, destacar e deixar transparente** | Em uma estrutura ou em várias ao mesmo tempo. |
@@ -82,9 +85,10 @@ flowchart LR
 
 | Pasta | O que tem |
 |---|---|
-| `site/` | O atlas pronto para abrir: `index.html`, modelos, dados e o código (`app.js`, `lista.js`, `ferramentas.js`, `corpos.js`, `icones.js`) |
+| `site/` | O atlas pronto para abrir: `index.html`, modelos, dados e o código (`app.js`, `inicio.js`, `lista.js`, `ferramentas.js`, `corpos.js`, `icones.js`) |
 | `site/modelo/leve` e `f-leve` | Modelos para celular, masculino e feminino, cerca de 8 MB cada |
 | `site/modelo/alta` e `f-alta` | Modelos para PC, cerca de 15 MB cada |
+| `site/img` | Imagens dos cartões, geradas do próprio modelo por `ferramentas/imagens.py` |
 | `banco/` | Esquema e dados do PostgreSQL |
 | `ferramentas/` | Scripts que geraram os modelos e os textos em português |
 
