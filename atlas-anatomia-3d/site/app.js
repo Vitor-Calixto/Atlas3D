@@ -8,6 +8,7 @@ import { MeshoptDecoder } from './vendor/meshopt_decoder.module.js';
 import { iniciarCorpos } from './corpos.js';
 import { porIcones } from './icones.js';
 import { iniciarFerramentas } from './ferramentas.js';
+import { iniciarLista, montarConjuntos } from './lista.js';
 
 const $ = id => document.getElementById(id), V = (x, y, z) => new THREE.Vector3(x, y, z);
 const COR = { pele: '#d9a283', fascia: '#d8cdb8', musculo: '#a13a33', arteria: '#c4262b', veia: '#3d6fb0', nervo: '#e9c440', encefalo: '#d8b2a0', coracao: '#a3382f', orgao: '#cc9480', linfatico: '#7fa65a', bolsa: '#8fb8c9', articulacao: '#cbbf9e', osso: '#e6dabf', tratamento: '#8f9aa6' };
@@ -25,7 +26,7 @@ cena.add(cam, new THREE.HemisphereLight('#f4fbff', '#3d3835', 1.15));
 const luz = (c, i, p) => { const l = new THREE.DirectionalLight(c, i); l.position.set(...p); cam.add(l); l.target.position.set(0, 0, -1); cam.add(l.target); };
 luz('#fff8ee', 3, [-.8, 1.1, .6]); luz('#cfe8ff', .9, [1.2, -.2, .2]);
 const orb = new OrbitControls(cam, tela);
-orb.enableDamping = true; orb.dampingFactor = .12; orb.minDistance = .05; orb.maxDistance = 7; orb.zoomToCursor = true;
+orb.enableDamping = true; orb.dampingFactor = .12; orb.minDistance = .03; orb.maxDistance = 7; orb.zoomToCursor = true;
 let pedir = 3, dpr = Math.min(devicePixelRatio || 1, 2), lento = 0, ultimo = 0; // só desenha quando algo muda
 const redesenhar = () => { pedir = Math.max(pedir, 3); };
 orb.addEventListener('change', redesenhar);
@@ -137,7 +138,7 @@ async function carregar(g, q, aoAndar) {
     for (let i = 0; i < n; i++) { v.fromBufferAttribute(A.position, i).applyMatrix4(o.matrixWorld); P[i * 3] = v.x; P[i * 3 + 1] = v.y; P[i * 3 + 2] = v.z; cx.expandByPoint(v); N[i * 4] = A.normal.getX(i) * 127; N[i * 4 + 1] = A.normal.getY(i) * 127; N[i * 4 + 2] = A.normal.getZ(i) * 127; C[i * 4] = A.color.getX(i) * 255; C[i * 4 + 1] = A.color.getY(i) * 255; C[i * 4 + 2] = A.color.getZ(i) * 255; C[i * 4 + 3] = 128; }
     const I0 = o.geometry.index.array; if (un.e.sis !== 'pele') relevo(P, N, I0, C); if (un.e.sis === 'osso') for (let i = 0; i < n; i++) { C[i * 4] *= .74; C[i * 4 + 1] *= .77; C[i * 4 + 2] *= .88; } else if (un.e.sis === 'musculo') for (let i = 0; i < n; i++) { const k = Math.max(0, C[i * 4] - C[i * 4 + 1] * 1.6); if (k > 8) { C[i * 4] = Math.min(255, C[i * 4] * 1.02); C[i * 4 + 1] = C[i * 4 + 1] * 1.5 + k * .075; C[i * 4 + 2] = C[i * 4 + 2] * 1.3 + k * .05; } }
     un.caixa = cx; un.P = P; const c = cx.getCenter(V(0, 0, 0)), chave = un.e.sis + regiao(c) + (un.lado === 'P');
-    const d = radial(c), i = un.i; tB.image.data.set([d.x, d.y, d.z, .04 + .026 * (8 - un.e.cam)], i * 4);
+    const d = radial(c), i = un.i; un.centro = c.clone(); un.abre = [d.x, d.y, d.z, .04 + .026 * (8 - un.e.cam)]; tB.image.data.set(un.abre, i * 4);
     const ex = un.e.sis === 'musculo' || un.e.sis === 'coracao' ? eixoPrincipal(P) : V(0, 1, 0); tC.image.data.set([ex.x, ex.y, ex.z, un.e.sis === 'musculo' ? 1 : un.e.sis === 'coracao' ? .6 : un.e.sis === 'fascia' && !/omentum|pleura/.test(un.e.id) ? .35 : un.e.sis === 'tratamento' ? -1 : 0], i * 4);
     if (un.e.sis === 'fascia' && tC.image.data[i * 4 + 3]) { const f = eixoPrincipal(P); tC.image.data.set([f.x, f.y, f.z], i * 4); }
     if (!lotes.has(chave)) lotes.set(chave, []); lotes.get(chave).push({ un, P, N, C, I: o.geometry.index.array, n }); o.geometry.dispose();
@@ -154,8 +155,8 @@ async function carregar(g, q, aoAndar) {
 const prontos = new Set(); let qual = 'leve';
 
 /* ---------- estado ---------- */
-const est = { fora: new Set(), prof: 3, iso: null, sel: null, lado: null, des: false, sis: new Set(), modo: 'Dis', passo: 0, trat: new Map(), mais: [], varios: false, vidro: new Set(), vidroTudo: false, aberta: false, semCartao: false }, pilha = [], volta = [];
-const foto = () => ({ fora: new Set(est.fora), prof: est.prof, trat: new Map(est.trat), iso: est.iso && new Set(est.iso), vidro: new Set(est.vidro), vidroTudo: est.vidroTudo });
+const est = { fora: new Set(), prof: 3, iso: null, sel: null, lado: null, des: false, sis: new Set(), modo: 'Dis', passo: 0, trat: new Map(), mais: [], varios: false, vidro: new Set(), vidroTudo: false, aberta: false, semCartao: false, so: null }, pilha = [], volta = [];
+const foto = (f = est) => ({ fora: new Set(f.fora), prof: f.prof, trat: new Map(f.trat), iso: f.iso && new Set(f.iso), vidro: new Set(f.vidro), vidroTudo: f.vidroTudo, sis: new Set(f.sis), so: f.so });
 const botoesPilha = () => { $('desf').disabled = !pilha.length; $('refa').disabled = !volta.length; };
 const guardar = () => { pilha.push(foto()); if (pilha.length > 60) pilha.shift(); volta.length = 0; botoesPilha(); };
 const selecao = () => new Set([...(est.sel ? [[est.sel, est.lado]] : []), ...est.mais].flatMap(([id, l]) => pecas(id, l)));
@@ -169,7 +170,7 @@ function efeitos() {
 }
 const TRAT = new Map();
 function pintar() {
-  const sel = selecao(), D = tA.image.data, tr = efeitos(); temFantasma = false;
+  const sel = selecao(), D = tA.image.data, tr = efeitos(), inteira = soInteira(sel); temFantasma = false;
   for (const un of unicas) for (const i of [un.i * 2, un.i * 2 + 1]) {
     if (!existe(i)) continue; const e = un.e; let ver, fan = false, foco = 0, cor = 0, jan = 0;
     if (cir) {
@@ -182,6 +183,7 @@ function pintar() {
       else if (tr.some.has(i)) ver = false;
       if (sel.has(i)) { foco = 1; if (e.sis === 'nervo') { cor = 1; foco = 1.5; } if (est.des && (e.sis !== 'tratamento' || tr.peca.has(i)) && !tr.some.has(i)) ver = true; } else fan = est.des && sel.size > 0;
       if (tr.vidro.has(i) && !tr.some.has(i) && e.sis !== 'tratamento' && !est.fora.has(i) && !est.sis.has(e.sis) && (!est.iso || est.iso.has(i))) ver = true; // aparece transparente em qualquer profundidade
+      if (inteira && foco) foco = cor = 0; // sozinha na tela, fica na cor natural
       if (tr.vidro.has(i) && !foco) fan = true;
       if (est.vidro.has(i) || est.vidroTudo && !foco && e.sis !== 'osso' && e.sis !== 'tratamento' && e.sis !== 'articulacao') fan = true;
     }
@@ -192,7 +194,7 @@ function pintar() {
   }
   tA.needsUpdate = true;
   for (const b of blocos) { const { f, ids } = b.userData; b.visible = ids.some(i => { const r = D[i * 4]; return f ? r > 1.5 : r === 1; }); }
-  $('pNome').textContent = dados.camadas[est.prof]; $('pNum').textContent = `Camada ${est.prof + 1} de ${dados.camadas.length}`; $('pMenos').disabled = est.prof === 0; $('pMais').disabled = est.prof === dados.camadas.length - 1;
+  $('pNome').textContent = est.so ? nomeDe(conj.get(est.so.id) || E.get(est.so.id)) : dados.camadas[est.prof]; $('pNum').textContent = est.so ? 'Só esta estrutura' : `Camada ${est.prof + 1} de ${dados.camadas.length}`; document.body.classList.toggle('so', !!est.so); $('soSai').hidden = !est.so; $('pMenos').disabled = est.prof === 0; $('pMais').disabled = est.prof === dados.camadas.length - 1;
   const ha = !!est.sel; $('aDes').disabled = $('aRet').disabled = !ha; $('aIso').disabled = !ha && !est.iso; $('aDes').setAttribute('aria-pressed', est.des); $('aIso').setAttribute('aria-pressed', !!est.iso); $('aVar').setAttribute('aria-pressed', est.varios);
   $('aVid').setAttribute('aria-pressed', ha ? [...sel].every(i => est.vidro.has(i)) : est.vidroTudo || est.vidro.size > 0); redesenhar();
 }
@@ -200,14 +202,14 @@ function pintar() {
 /* ---------- câmera ---------- */
 let voo = null;
 function voar(alvo, pos) { voo = { a0: orb.target.clone(), p0: cam.position.clone(), a1: alvo.clone(), p1: pos.clone(), t: calmo ? 1 : 0 }; redesenhar(); }
-function enquadrar(caixa, dir, folga = 1.25) {
+function enquadrar(caixa, dir, folga = 1.25, min = .1) {
   if (caixa.isEmpty()) return; medir(); const c = caixa.getCenter(V(0, 0, 0)), s = caixa.getSize(V(0, 0, 0)), L = livre(), tg = Math.tan(cam.fov * Math.PI / 360), prof = Math.abs(dir.y) > .7;
-  const d = Math.max((prof ? s.z : s.y) / 2 / tg / ((L.b - L.y) / innerHeight), (Math.abs(dir.x) > .7 ? s.z : s.x) / 2 / tg / cam.aspect / ((L.d - L.x) / innerWidth), .1) * folga; voar(c, c.clone().addScaledVector(dir, d));
+  const d = Math.max((prof ? s.z : s.y) / 2 / tg / ((L.b - L.y) / innerHeight), (Math.abs(dir.x) > .7 ? s.z : s.x) / 2 / tg / cam.aspect / ((L.d - L.x) / innerWidth), min) * folga; voar(c, c.clone().addScaledVector(dir, d));
 }
 // a estrutura escolhida não pode ficar atrás da ficha nem dos menus: se ficou, a câmera desliza até ela
 function garantirVisivel(caber) {
-  if (cir) return; const tr = est.modo === 'Tra' && est.trat.has($('tSel').value) && TRAT.get($('tSel').value), ld = tr && est.trat.get(tr.id); if (!est.sel && !tr) return;
-  const b = caixaDe(est.sel ? [...selecao()] : tr.foco.flatMap(x => pecas(x, tr.lados && ld !== 'A' ? ld : null))); if (b.isEmpty()) return; medir(); const L = livre(), a = voo ? voo.a1 : orb.target, p = voo ? voo.p1 : cam.position, k = cam.clone(); k.position.copy(p); k.lookAt(a); k.setViewOffset(innerWidth, innerHeight, -desvio.ax, -desvio.ay, innerWidth, innerHeight); k.updateMatrixWorld();
+  if (cir) return; const tr = est.modo === 'Tra' && est.trat.has($('tSel').value) && TRAT.get($('tSel').value), ld = tr && est.trat.get(tr.id); if (!est.sel && !tr && !est.so) return;
+  const b = caixaDe(est.sel ? [...selecao()] : !tr ? focoSo() : tr.foco.flatMap(x => pecas(x, tr.lados && ld !== 'A' ? ld : null))); if (b.isEmpty()) return; medir(); const L = livre(), a = voo ? voo.a1 : orb.target, p = voo ? voo.p1 : cam.position, k = cam.clone(); k.position.copy(p); k.lookAt(a); k.setViewOffset(innerWidth, innerHeight, -desvio.ax, -desvio.ay, innerWidth, innerHeight); k.updateMatrixWorld();
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (let i = 0; i < 8; i++) { const v = V(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(k), x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, w = L.d - L.x, h = L.b - L.y, dentro = x0 >= L.x - 4 && x1 <= L.d + 4 && y0 >= L.y - 4 && y1 <= L.b + 4; if (dentro || !caber && cx > L.x && cx < L.d && cy > L.y && cy < L.b) return;
   const c = b.getCenter(V(0, 0, 0)), dir = p.clone().sub(a), d = dir.length() * (caber ? Math.max(1, (x1 - x0) / w, (y1 - y0) / h) * 1.04 : 1); voar(c, c.clone().addScaledVector(dir.normalize(), d));
@@ -228,20 +230,25 @@ let lingua = guarda.ler('atlas-lingua') || 'pt';
 const nomeDe = e => e[lingua] || e.pt, outroNome = e => lingua === 'pt' ? e.la || e.en || '' : e.pt;
 let prova = null; // teste em andamento: a ficha fica fechada para não dar a resposta
 function ficha() {
-  const t = !cir && est.modo === 'Tra' && TRAT.get($('tSel').value), e = est.sel && E.get(est.sel), corpo = $('texto'), há = !prova && (e || (cir || t) && !est.semCartao); corpo.replaceChildren();
-  $('ficha').hidden = !há; $('busca').hidden = !!há; corpo.hidden = !há || !est.aberta; $('fAbre').setAttribute('aria-expanded', !!há && est.aberta); document.body.classList.toggle('lendo', !!e && !!há && est.aberta); document.body.classList.toggle('lendoT', !e && !!t && !!há && est.aberta); if (!há) { medir(); return; }
+  const t = !cir && est.modo === 'Tra' && TRAT.get($('tSel').value), e = est.sel && E.get(est.sel), cj = !cir && !t && est.so && conj.get(est.so.id), corpo = $('texto'), há = !prova && (e || (cir || t || cj) && !est.semCartao); corpo.replaceChildren();
+  $('ficha').hidden = !há; $('busca').hidden = !!há; corpo.hidden = !há || !est.aberta; $('fAbre').setAttribute('aria-expanded', !!há && est.aberta); document.body.classList.toggle('lendo', !!(e || cj) && !!há && est.aberta); document.body.classList.toggle('lendoT', !e && !!t && !!há && est.aberta); if (!há) { medir(); return; }
   if (e && est.mais.length) {
     const l = [[est.sel, est.lado], ...est.mais]; $('fNome').textContent = `${l.length} estruturas`; $('fLat').textContent = l.map(x => nomeDe(E.get(x[0]))).join(', '); add(corpo, 'p', 'Toque em um nome para ficar só com ele.'); const d = add(corpo, 'div', '', 'r');
     for (const [id, lado] of l) add(d, 'button', nomeDe(E.get(id)) + (lado ? lado === 'D' ? ', direito' : ', esquerdo' : '')).onclick = () => { est.varios = false; selecionar(id, lado); }; medir(); return;
   }
-  if (e) return fichaDe(e, corpo);
+  if (e) return fichaDe(e, corpo); if (cj) return fichaConj(cj, corpo);
   if (cir) { const R = dados.roteiro, p = R.passos[est.passo]; $('fNome').textContent = p.t; $('fLat').textContent = R.titulo; add(corpo, 'p', p.x); add(corpo, 'p', R.aviso, 'n'); }
   else { $('fNome').textContent = t.nome; $('fLat').textContent = t.grupo; add(corpo, 'p', t.texto); const o = [...est.trat.keys()].filter(k => k !== t.id).map(k => TRAT.get(k).nome); add(corpo, 'p', (o.length ? `Também no corpo: ${o.join(', ')}. ` : '') + 'Texto em rascunho, sem revisão de profissional de saúde.', 'n'); }
   medir();
 }
+function botoesLado(alvo, atual, f) { const L = add(alvo, 'div'); L.id = 'lados'; for (const [v, n] of [['D', 'Direito'], ['E', 'Esquerdo'], [null, 'Os dois']]) { const b = add(L, 'button', n); b.setAttribute('aria-pressed', atual === v); b.onclick = () => f(v); } }
+function fichaConj(k, alvo) {
+  const lado = est.so.lado; $('fNome').textContent = nomeDe(k); $('fLat').textContent = [lado && (lado === 'D' ? 'Direito' : 'Esquerdo'), outroNome(k)].filter(Boolean).join(' · '); if (k.lado) botoesLado(alvo, lado, v => verSo(k.id, v));
+  const dl = add(alvo, 'dl'), l = k.ids.filter(tem).sort((x, y) => nomeDe(E.get(x)).localeCompare(nomeDe(E.get(y)), 'pt', { numeric: true })); add(dl, 'dd', k.texto); if (l.length < 150) { add(dl, 'dt', 'Partes'); const d = add(dl, 'dd', '', 'r'); for (const id of l) add(d, 'button', nomeDe(E.get(id))).onclick = () => { selecionar(id, lado); est.des = true; pintar(); }; } add(alvo, 'p', 'Texto em rascunho, sem revisão de anatomista.', 'n'); alvo.scrollTop = 0; medir();
+}
 function fichaDe(e, alvo) {
   $('fNome').textContent = nomeDe(e); $('fLat').textContent = [est.lado && (est.lado === 'D' ? 'Direito' : 'Esquerdo'), outroNome(e)].filter(Boolean).join(' · ');
-  if (temLados(est.sel)) { const L = add(alvo, 'div'); L.id = 'lados'; for (const [v, n] of [['D', 'Direito'], ['E', 'Esquerdo'], [null, 'Os dois']]) { const b = add(L, 'button', n); b.setAttribute('aria-pressed', est.lado === v); b.onclick = () => { est.lado = v; ficha(); pintar(); garantirVisivel(); }; } }
+  if (temLados(est.sel)) botoesLado(alvo, est.lado, v => { if (est.so?.id === est.sel) return verSo(est.sel, v); est.lado = v; ficha(); pintar(); garantirVisivel(); });
   const dono = e.txt || !e.pai ? e : E.get(e.pai), t = dono.txt || {}, dl = add(alvo, 'dl'), nota = notaDe(e.id); if (nota) { add(dl, 'dt', 'Sua nota'); add(dl, 'dd', nota); }
   if (dono !== e) add(dl, 'dd', 'Faz parte de: ' + nomeDe(dono) + '.'); else if (e.pai) { const d = add(dl, 'dd', '', 'r'); add(d, 'button', 'Faz parte de: ' + nomeDe(E.get(e.pai))).onclick = () => selecionar(e.pai, est.lado, true); }
   if (t.descricao) add(dl, 'dd', t.descricao); for (const [k, n] of [['origem', 'Origem'], ['insercao', 'Inserção'], ['acao', 'Ação'], ['raizes', 'Inervação e raízes']]) if (t[k]) { add(dl, 'dt', n); add(dl, 'dd', t[k]); }
@@ -250,7 +257,7 @@ function fichaDe(e, alvo) {
   for (const r in g) { const l = g[r].filter(x => tem(x[0])); if (!l.length) continue; add(dl, 'dt', r[0].toUpperCase() + r.slice(1)); const d = add(dl, 'dd', '', 'r'); for (const [id, ob] of l) add(d, 'button', nomeDe(E.get(id)) + (ob ? ' (' + ob + ')' : '')).onclick = () => selecionar(id, est.lado, true); }
   add(alvo, 'p', (dono.txt ? t.descricao_en ? 'Texto sem tradução nem revisão.' : 'Texto em rascunho, sem revisão de anatomista.' : 'Descrição ainda não escrita.') + (e.ta2 ? ' TA2 nº ' + e.ta2 + '.' : ''), 'n'); alvo.scrollTop = 0; medir();
 }
-let notaDe = () => '', aoSelecionar = () => { };
+let busca = null, notaDe = () => '', aoSelecionar = () => { };
 function selecionar(id, lado = null, ir = false) {
   est.sel = id; est.lado = id && temLados(id) ? lado : null; est.mais = []; if (!id) est.des = false; else est.semCartao = false;
   if (id && ir && !cir) { for (const i of pecas(id, est.lado)) { const e = unicas[i >> 1].e; est.fora.delete(i); if (e.cam < est.prof) est.prof = e.cam; est.sis.delete(e.sis); est.iso?.add(i); } est.des = true; }
@@ -261,12 +268,32 @@ function somar(id, lado) { // com Vários ligado, cada toque soma ou tira uma es
   [est.sel, est.lado] = l[0] || [null, null]; est.mais = l.slice(1); if (!est.sel) est.des = false; est.semCartao = false; ficha(); pintar(); aoSelecionar();
 }
 const retirar = () => { if (!est.sel) return; guardar(); for (const p of selecao()) est.fora.add(p); selecionar(null); };
-const isolar = () => { if (!est.sel && !est.iso) return; guardar(); est.iso = est.iso ? null : selecao(); est.des = false; pintar(); if (est.iso) enquadrar(caixaDe([...est.iso]), frente(), 1.35); };
+/* ---------- ver só uma estrutura ---------- */
+let conj = new Map();
+const soInteira = s => !!est.so && !!est.iso && s.size > 0 && s.size === est.iso.size && [...s].every(i => est.iso.has(i));
+const focoSo = () => { const f = conj.get(est.so.id)?.foco, p = f && f.flatMap(x => pecas(x, est.so.lado)); return p?.length ? p : [...est.iso || []]; };
+function ladoBom(id) { // nos membros, os dois lados juntos ficariam pequenos: começa pelo direito
+  if (!temLados(id) || E.get(id).sis === 'orgao') return null; const s = l => caixaDe(pecas(id, l)).getSize(V(0, 0, 0)), um = s('D'), dois = s(null); return dois.x > 1.3 * Math.max(um.x, um.y) ? 'D' : null;
+}
+function verSo(id, lado) {
+  const k = conj.get(id); if (cir) modo('Dis'); if (lado === undefined) lado = ladoBom(id); const P = (k ? k.ids : [id]).flatMap(x => pecas(x, lado)).filter(i => unicas[i >> 1].caixa); if (!P.length) { avisar('Esta parte ainda está carregando. Tente de novo em instantes.'); return false; }
+  guardar(); const antes = est.so?.antes || foto(); semCorte(); Object.assign(est, { so: { id, lado, antes }, iso: new Set(P), fora: new Set(), sis: new Set(), vidro: new Set(), trat: new Map(), vidroTudo: false, prof: 0, varios: false, semCartao: false }); if (est.modo === 'Tra') modo('Dis'); painelTrat(); semCorte(); selecionar(k ? null : id, lado);
+  const b = caixaDe(focoSo()), c = b.getCenter(V(0, 0, 0)), t = b.getSize(V(0, 0, 0)), tras = c.z < (sexo === 'F' ? -.105 : -.035), fundo = t.z > 1.4 * Math.max(t.x, t.y); // o que é comprido de frente para trás aparece de lado
+  enquadrar(b, (fundo ? V(c.x > .01 ? .8 : -.8, .35, .5) : V(...(tras && !k?.foco ? GIROS.Costas : IR().Corpo[2]))).normalize(), k?.foco ? 1.5 : 1.2, .03); garantirVisivel(true); garantirVisivel(true); return true;
+}
+function voltarCorpo() { if (!est.so) return; guardar(); Object.assign(est, foto(est.so.antes)); est.so = null; est.varios = false; semCorte(); painelTrat(); selecionar(null); irPara('Corpo'); }
+// na estrutura sozinha, as peças se afastam do centro dela, e não do eixo do corpo
+let espalhado = false;
+function espalhar() {
+  if (!est.so && !espalhado) return; const D = tB.image.data; for (const un of unicas) if (un.abre) D.set(un.abre, un.i * 4); espalhado = !!est.so;
+  if (est.so) { const c = caixaDe([...est.iso]).getCenter(V(0, 0, 0)); for (const i of est.iso) { const un = unicas[i >> 1]; if (!un.centro || i & 1 && est.iso.has(i - 1)) continue; const s = i & 1 ? -1 : 1; D.set([un.centro.x - c.x * s, un.centro.y - c.y, un.centro.z - c.z, .9], un.i * 4); } } tB.needsUpdate = true;
+}
+const isolar = () => { if (est.so) return est.sel && !soInteira(selecao()) ? void verSo(est.sel, est.lado) : voltarCorpo(); if (!est.sel && !est.iso) return; guardar(); est.iso = est.iso ? null : selecao(); est.des = false; pintar(); if (est.iso) enquadrar(caixaDe([...est.iso]), frente(), 1.35); };
 const centrar = () => est.sel ? enquadrar(caixaDe([...selecao()]), frente(), 1.25) : est.iso ? enquadrar(caixaDe([...est.iso]), frente(), 1.25) : irPara('Corpo');
 function transparecer() { // com seleção, só ela; sem seleção, tudo menos os ossos
   guardar(); const s = selecao(); if (s.size) { const on = [...s].every(i => est.vidro.has(i)); for (const i of s) on ? est.vidro.delete(i) : est.vidro.add(i); est.des = false; } else { const on = est.vidroTudo || est.vidro.size > 0; est.vidro.clear(); est.vidroTudo = !on; avisar(on ? 'Tudo opaco de novo.' : 'Só os ossos continuam opacos.'); } pintar();
 }
-const andar = (a, b) => { const p = a.pop(); if (!p) return; b.push(foto()); Object.assign(est, p); painelTrat(); botoesPilha(); pintar(); };
+const andar = (a, b) => { const p = a.pop(); if (!p) return; b.push(foto()); const era = est.so; Object.assign(est, p); if (est.so !== era) { est.mais = []; est.des = est.semCartao = false; est.lado = est.so?.lado ?? null; est.sel = est.so && E.has(est.so.id) ? est.so.id : null; const so = est.so; if (so) enquadrar(caixaDe(focoSo()), frente(), 1.3, .03); else irPara('Corpo'); } painelTrat(); botoesPilha(); expandir(); ficha(); sistemas(); pintar(); };
 const desfazer = () => andar(pilha, volta), refazer = () => andar(volta, pilha);
 function sistemas() {
   const c = $('sis'); c.replaceChildren();
@@ -276,16 +303,17 @@ const cont = {};
 
 /* ---------- corte e expansão ---------- */
 let sentido = -1; const CAIXA = { M: [[-.34, 0, -.15], [.34, 1.76, .15]], F: [[-.5, 0, -.23], [.5, 1.67, .11]] }, total = new THREE.Box3(V(-.34, 0, -.15), V(.34, 1.76, .15));
+const aCortar = () => est.so && est.iso ? caixaDe([...est.iso]).expandByScalar(.002) : total; // sozinha na tela, o corte percorre só ela
 function cortar() {
   const v = +$('corte').value, ax = $('plano').value, on = v > 0, n = V(0, 0, 0); n[ax] = sentido; const f = sentido < 0 ? 1 - v / 100 : v / 100;
-  planoCorte.normal.copy(n); planoCorte.constant = -sentido * (total.min[ax] + (total.max[ax] - total.min[ax]) * f); u.uTampa.value = on ? 1 : 0; gl.clippingPlanes = on ? [planoCorte] : [];
+  planoCorte.normal.copy(n); const tt = aCortar(); planoCorte.constant = -sentido * (tt.min[ax] + (tt.max[ax] - tt.min[ax]) * f); u.uTampa.value = on ? 1 : 0; gl.clippingPlanes = on ? [planoCorte] : [];
   $('cNome').textContent = on ? v + '%' : 'Sem corte'; redesenhar();
 }
-function verCorte() { const n = planoCorte.normal, b = total.clone(), ax = $('plano').value, c = -planoCorte.constant * n[ax]; if (ax === 'y') { b.min.y = c - .05; b.max.y = c + .05; b.min.x = -.2; b.max.x = .2; } enquadrar(b, V(ax === 'x' ? 0 : .25, ax === 'y' ? 0 : .06, ax === 'z' ? 0 : ax === 'x' ? .35 : .6).addScaledVector(n, -1).normalize(), ax === 'y' ? 1.3 : 1.05); }
+function verCorte() { const n = planoCorte.normal, b = aCortar().clone(), ax = $('plano').value, c = -planoCorte.constant * n[ax]; if (ax === 'y' && !est.so) { b.min.y = c - .05; b.max.y = c + .05; b.min.x = -.2; b.max.x = .2; } enquadrar(b, V(ax === 'x' ? 0 : .25, ax === 'y' ? 0 : .06, ax === 'z' ? 0 : ax === 'x' ? .35 : .6).addScaledVector(n, -1).normalize(), est.so || ax === 'y' ? 1.3 : 1.05); }
 const EIXOM = [[[0, 1.68, 0], [0, 1.45, -.02], [0, .95, -.02]], [[-.16, 1.39, 0], [-.22, 1.09, 0], [-.262, .86, .02], [-.28, .72, .06]], [[-.085, .9, 0], [-.085, .48, .01], [-.09, .08, -.02], [-.1, .02, .1]]].map(l => l.map(p => V(...p)));
 const EIXOF = [[[0, 1.6, -.05], [0, 1.39, -.09], [0, .9, -.09]], [[-.158, 1.35, -.088], [-.26, 1.09, -.06], [-.37, .9, -.03], [-.43, .78, -.02]], [[-.13, .82, -.08], [-.135, .43, -.07], [-.135, .08, -.1], [-.14, .02, .03]]].map(l => l.map(p => V(...p)));
 function radial(c) { const EIXOS = sexo === 'F' ? EIXOF : EIXOM; const esq = c.x > 0 ? -1 : 1, k = V(c.x * esq, c.y, c.z), l = new THREE.Line3(), q = V(0, 0, 0), p = V(0, 0, 0); let m = 1e9; for (const L of EIXOS) for (let i = 0; i < L.length - 1; i++) { l.set(L[i], L[i + 1]); l.closestPointToPoint(k, true, q); const d = q.distanceToSquared(k); if (d < m) { m = d; p.copy(q); } } const d = k.sub(p); d.x *= esq; return d.multiplyScalar(1 / Math.max(d.length(), .02)); }
-function expandir() { u.uExp.value = $('expl').value / 100 * 1.6; $('eNome').textContent = $('expl').value + '%'; for (const b of blocos) b.geometry.boundingSphere.radius = b.userData.raio0 + u.uExp.value * .3; redesenhar(); }
+function expandir() { espalhar(); u.uExp.value = $('expl').value / 100 * 1.6; $('eNome').textContent = $('expl').value + '%'; for (const b of blocos) b.geometry.boundingSphere.radius = b.userData.raio0 + u.uExp.value * .3; redesenhar(); }
 
 /* ---------- cirurgia ---------- */
 const mao = {}, rot = [];
@@ -352,7 +380,7 @@ $('aVar').onclick = () => { est.varios = !est.varios; if (!est.varios && est.mai
 $('fAbre').onclick = () => { est.aberta = !est.aberta; ficha(); garantirVisivel(true); };
 $('fechar').onclick = () => { if (est.sel) est.varios = false; if (est.sel) selecionar(null); else { est.semCartao = true; ficha(); } }; $('desf').onclick = desfazer; $('refa').onclick = refazer;
 const semCorte = () => { $('corte').value = 0; cortar(); $('expl').value = 0; expandir(); };
-$('rest').onclick = () => { guardar(); est.fora.clear(); est.sis.clear(); est.prof = 3; est.iso = null; est.trat.clear(); est.vidro.clear(); est.vidroTudo = est.varios = false; semCorte(); painelTrat(); selecionar(null); irPara('Corpo'); };
+$('rest').onclick = () => { guardar(); est.fora.clear(); est.sis.clear(); est.prof = 3; est.iso = est.so = null; est.trat.clear(); est.vidro.clear(); est.vidroTudo = est.varios = false; semCorte(); painelTrat(); selecionar(null); irPara('Corpo'); };
 const camada = d => { const n = est.prof + d; if (n < 0 || n >= dados.camadas.length) return; guardar(); est.prof = n; pintar(); }; $('pMais').onclick = () => camada(1); $('pMenos').onclick = () => camada(-1);
 $('corte').oninput = cortar; $('plano').onchange = () => { cortar(); verCorte(); }; $('inv').onclick = () => { sentido *= -1; $('corte').value = 100 - $('corte').value; cortar(); verCorte(); }; $('expl').oninput = expandir;
 $('ant').onclick = () => irPasso(est.passo - 1); $('prox').onclick = () => irPasso(est.passo + 1);
@@ -365,10 +393,10 @@ for (const f of FOLHAS) { let h; // com o teclado aberto a folha cresce; só enc
   f.addEventListener('focusin', e => { if (/TEXTAREA|INPUT/.test(e.target.tagName) && e.target.type !== 'checkbox') { clearTimeout(h); f.classList.add('alta'); } }); f.addEventListener('focusout', () => { clearTimeout(h); h = setTimeout(() => f.classList.remove('alta'), 400); });
   const c = document.createElement('div'); c.className = 'cab'; add(c, 'h2', f.dataset.t); const b = add(c, 'button', '', 'q'); b.dataset.i = 'x'; b.setAttribute('aria-label', 'Fechar'); b.onclick = () => folha(null); f.prepend(c); porIcones(c); f.setAttribute('aria-label', f.dataset.t); }
 for (const b of document.querySelectorAll('[data-p]')) b.onclick = () => folha($(b.dataset.p).hidden ? b.dataset.p : null);
-const limpar = v => { if (v) folha(null); document.body.classList.toggle('limpa', v); medir(); }; $('bLimpa').onclick = () => limpar(true); $('volta').onclick = () => limpar(false);
+const limpar = v => { if (v) folha(null); document.body.classList.toggle('limpa', v); medir(); }; $('soSai').onclick = voltarCorpo; $('bLimpa').onclick = () => limpar(true); $('volta').onclick = () => limpar(false);
 for (const k in GIROS) add($('giros'), 'button', k).onclick = () => { if (est.modo === 'Cir') modo('Dis'); girar(k); };
-const botoesIr = () => { $('ir').replaceChildren(); for (const k in IR()) if (k !== 'Costas') add($('ir'), 'button', k === 'Corpo' ? 'Corpo inteiro' : k).onclick = () => { if (est.modo === 'Cir') modo('Dis'); if (k === 'Dentes') { guardar(); est.prof = 8; est.iso = null; pintar(); } irPara(k); }; };
-for (const b of $('linguas').children) { const v = () => { for (const x of $('linguas').children) x.setAttribute('aria-pressed', x.dataset.l === lingua); }; v(); b.onclick = () => { lingua = b.dataset.l; guarda.por('atlas-lingua', lingua); v(); ficha(); }; }
+const botoesIr = () => { $('ir').replaceChildren(); for (const k in IR()) if (k !== 'Costas') add($('ir'), 'button', k === 'Corpo' ? 'Corpo inteiro' : k).onclick = () => { if (est.modo === 'Cir') modo('Dis'); voltarCorpo(); if (k === 'Dentes') { guardar(); est.prof = 8; est.iso = null; pintar(); } irPara(k); }; };
+for (const b of $('linguas').children) { const v = () => { for (const x of $('linguas').children) x.setAttribute('aria-pressed', x.dataset.l === lingua); }; v(); b.onclick = () => { lingua = b.dataset.l; guarda.por('atlas-lingua', lingua); v(); ficha(); pintar(); }; }
 for (const [a, t] of [['tTodos', true], ['tNada', false]]) $(a).onclick = () => { est.sis = new Set(t ? [] : dados.sistemas.map(s => s[0]).filter(s => s !== 'osso')); sistemas(); pintar(); };
 function modo(m) {
   const era = est.modo; if (m === 'Cir' && prontos.size < ARQUIVOS.length) { avisar('A demonstração abre assim que todos os sistemas carregarem.'); return; }
@@ -381,12 +409,13 @@ $('q').oninput = () => {
   const q = norm($('q').value.trim()), c = $('achados'); c.replaceChildren(); c.hidden = q.length < 2; if (c.hidden) return; const pal = q.split(/\s+/);
   const nota = e => { const n = norm(nomeDe(e)); return n === q ? 0 : n.startsWith(q) ? 1 : n.includes(' ' + q) ? 2 : e.busca.includes(q) ? 3 : pal.every(w => e.busca.includes(w)) ? 4 : 9; };
   const r = [...E.values()].filter(e => tem(e.id) && (e.sis !== 'tratamento' || [...TRAT.values()].some(t => t.peca.includes(e.id)))).map(e => [e, nota(e)]).filter(x => x[1] < 9).sort((a, b) => a[1] - b[1] || !!a[0].pai - !!b[0].pai || a[0].pt.length - b[0].pt.length).slice(0, 14);
-  for (const [e] of r) { const b = add(c, 'button', nomeDe(e)); add(b, 'small', outroNome(e)); b.onclick = () => { c.hidden = true; $('q').value = ''; $('q').blur(); if (est.modo === 'Cir') modo('Dis'); e.sis === 'tratamento' ? (modo('Tra'), colocar([...TRAT.values()].find(t => t.peca.includes(e.id)).id).then(() => selecionar(e.id)).catch(falhaTratos)) : selecionar(e.id, null, true); }; }
-  if (!r.length) add(c, 'p', 'Nada encontrado. Tente outro nome ou parte dele.');
+  const ks = busca?.achar(q, pal) || []; for (const k of ks) { const b = add(c, 'button', nomeDe(k)); add(b, 'small', 'Ver só: ' + (outroNome(k) || k.pt)); b.onclick = () => { c.hidden = true; $('q').value = ''; $('q').blur(); verSo(k.id, k.lado || null); }; }
+  for (const [e] of r) { const b = add(c, 'button', nomeDe(e)); add(b, 'small', outroNome(e)); b.onclick = () => { c.hidden = true; $('q').value = ''; $('q').blur(); if (est.modo === 'Cir') modo('Dis'); e.sis === 'tratamento' ? (modo('Tra'), colocar([...TRAT.values()].find(t => t.peca.includes(e.id)).id).then(() => selecionar(e.id)).catch(falhaTratos)) : est.so ? verSo(e.id) : selecionar(e.id, null, true); }; }
+  if (!r.length && !ks.length) add(c, 'p', 'Nada encontrado. Tente outro nome ou parte dele.');
 };
 addEventListener('keydown', e => {
   if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && e.target.type !== 'range') return; const k = e.key.toLowerCase();
-  if (prova && k !== 'escape') return; if (k === 'escape') FOLHAS.some(f => !f.hidden) ? folha(null) : $('fechar').click(); else if (k === 'r') retirar(); else if (k === 'i') isolar(); else if (k === 'd' && est.sel) $('aDes').click(); else if (k === 'z') desfazer(); else if (k === 'y') refazer(); else if (k === 't' && !cir) transparecer(); else if (k === 'c' && !cir) centrar(); else if (k === 'v' && !cir) $('aVar').click(); else if (k === 'h') limpar(!document.body.classList.contains('limpa')); else if (k === '/') { e.preventDefault(); $('q').focus(); } else if (cir && k === 'arrowright') irPasso(est.passo + 1); else if (cir && k === 'arrowleft') irPasso(est.passo - 1);
+  if (prova && k !== 'escape') return; if (k === 'escape') FOLHAS.some(f => !f.hidden) ? folha(null) : $('fechar').click(); else if (k === 'r') retirar(); else if (k === 'i') isolar(); else if (k === 'd' && est.sel) $('aDes').click(); else if (k === 'z') desfazer(); else if (k === 'y') refazer(); else if (k === 't' && !cir) transparecer(); else if (k === 'c' && !cir) centrar(); else if (k === 'v' && !cir) $('aVar').click(); else if (k === 's' && !cir) folha($('lista').hidden ? 'lista' : null); else if (k === 'h') limpar(!document.body.classList.contains('limpa')); else if (k === '/') { e.preventDefault(); $('q').focus(); } else if (cir && k === 'arrowright') irPasso(est.passo + 1); else if (cir && k === 'arrowleft') irPasso(est.passo - 1);
 });
 
 /* ---------- próteses, órteses e odontologia ---------- */
@@ -398,7 +427,7 @@ async function carregarTratos() { // baixa só quando a pessoa usa
   return tratosVem = carregar('tratos', qual).then(() => { prontos.delete('tratos'); expandir(); pintar(); }, e => { tratosDe = ''; throw e; });
 }
 async function colocar(id) {
-  const t = TRAT.get(id); await carregarTratos(); if (!t) return; guardar(); est.trat.set(id, t.lados ? ladoTrat : 'A'); est.iso = null; est.vidro.clear(); est.vidroTudo = false; semCorte(); est.prof = t.vista.prof; for (const p of t.peca) for (const i of pecas(p)) est.fora.delete(i); est.sis.delete('tratamento');
+  const t = TRAT.get(id); await carregarTratos(); if (!t) return; guardar(); voltarCorpo(); est.trat.set(id, t.lados ? ladoTrat : 'A'); est.iso = null; est.vidro.clear(); est.vidroTudo = false; semCorte(); est.prof = t.vista.prof; for (const p of t.peca) for (const i of pecas(p)) est.fora.delete(i); est.sis.delete('tratamento');
   $('tSel').value = id; selecionar(null); painelTrat(); const d = V(...t.vista.dir); if (t.lados && ladoTrat === 'E') d.x *= -1; enquadrar(caixaDe(t.foco.flatMap(x => pecas(x, t.lados && ladoTrat !== 'A' ? ladoTrat : null))), d.normalize(), 1.3);
 }
 function painelTrat() {
@@ -413,10 +442,10 @@ $('tBot').onclick = () => { const id = $('tSel').value; if (est.trat.has(id)) { 
 const paraNomes = c => [...new Set([...c].map(i => unicas[i >> 1].e.id + '/' + (ladoDe(i) || '')))];
 const deNomes = l => { const r = new Set(); for (const n of Array.isArray(l) ? l : []) { const [id, lado] = String(n).split('/'); for (const un of donas.get(id) || []) for (const i of [un.i * 2, un.i * 2 + 1]) if (existe(i) && (ladoDe(i) || '') === lado) r.add(i); } return r; };
 const num = (x, a, b, p) => Number.isFinite(+x) && x !== null ? Math.min(b, Math.max(a, +x)) : p;
-const estado = () => ({ v: 1, sexo, prof: est.prof, fora: paraNomes(est.fora), iso: est.iso && paraNomes(est.iso), sis: [...est.sis], sel: est.sel, lado: est.lado, des: est.des, corte: { eixo: $('plano').value, pos: +$('corte').value, sentido }, expansao: +$('expl').value, trat: [...est.trat], vidro: paraNomes(est.vidro), vidroTudo: est.vidroTudo, camera: [...(voo ? voo.p1 : cam.position), ...(voo ? voo.a1 : orb.target)].map(x => +x.toFixed(4)) });
+const estado = () => ({ v: 1, sexo, prof: est.prof, fora: paraNomes(est.fora), iso: est.iso && paraNomes(est.iso), so: est.so && { id: est.so.id, lado: est.so.lado }, sis: [...est.sis], sel: est.sel, lado: est.lado, des: est.des, corte: { eixo: $('plano').value, pos: +$('corte').value, sentido }, expansao: +$('expl').value, trat: [...est.trat], vidro: paraNomes(est.vidro), vidroTudo: est.vidroTudo, camera: [...(voo ? voo.p1 : cam.position), ...(voo ? voo.a1 : orb.target)].map(x => +x.toFixed(4)) });
 async function aplicar(s) {
   if (!s || s.v !== 1) throw Error('Este corpo foi salvo por uma versão mais nova do atlas.'); if (prontos.size < ARQUIVOS.length || trocando) throw Error('Espere o corpo terminar de carregar.'); await trocarSexo(s.sexo === 'F' ? 'F' : 'M'); if (est.modo === 'Cir') modo('Dis'); guardar();
-  est.prof = Math.round(num(s.prof, 0, 8, 3)); est.fora = deNomes(s.fora); est.iso = s.iso ? deNomes(s.iso) : null; est.sis = new Set((s.sis || []).filter(x => COR[x])); est.sel = E.has(s.sel) && tem(s.sel) ? s.sel : null; est.lado = est.sel && (s.lado === 'D' || s.lado === 'E') ? s.lado : null; est.des = !!s.des && !!est.sel; est.mais = []; est.varios = false; est.vidro = deNomes(s.vidro); est.vidroTudo = s.vidroTudo === true;
+  est.prof = Math.round(num(s.prof, 0, 8, 3)); est.fora = deNomes(s.fora); est.iso = s.iso ? deNomes(s.iso) : null; est.so = est.iso && s.so && (conj.has(s.so.id) || E.has(s.so.id)) ? { id: s.so.id, lado: ['D', 'E'].includes(s.so.lado) ? s.so.lado : null, antes: foto({ fora: [], prof: 3, trat: [], iso: null, vidro: [], vidroTudo: false, sis: [], so: null }) } : null; est.semCartao = false; est.sis = new Set((s.sis || []).filter(x => COR[x])); est.sel = E.has(s.sel) && tem(s.sel) ? s.sel : null; est.lado = est.sel && (s.lado === 'D' || s.lado === 'E') ? s.lado : null; est.des = !!s.des && !!est.sel; est.mais = []; est.varios = false; est.vidro = deNomes(s.vidro); est.vidroTudo = s.vidroTudo === true;
   est.trat = new Map((Array.isArray(s.trat) ? s.trat : []).filter(x => TRAT.has(x?.[0]) && ['D', 'E', 'A'].includes(x[1]))); painelTrat(); if (est.trat.size) await carregarTratos();
   $('plano').value = ['x', 'y', 'z'].includes(s.corte?.eixo) ? s.corte.eixo : 'y'; sentido = s.corte?.sentido === 1 ? 1 : -1; $('corte').value = num(s.corte?.pos, 0, 100, 0); cortar(); $('expl').value = num(s.expansao, 0, 100, 0); expandir(); ficha(); sistemas(); pintar();
   const c = s.camera; if (Array.isArray(c) && c.length === 6 && c.every(x => Number.isFinite(x) && Math.abs(x) < 10)) voar(V(...c.slice(3)), V(...c.slice(0, 3)));
@@ -445,7 +474,7 @@ async function trocarSexo(s) {
   if (s === sexo || trocando) return; if (prontos.size < ARQUIVOS.length) { avisar('Espere o corpo terminar de carregar para trocar.'); return; }
   trocando = true; const antes = sexo; if (est.modo === 'Cir') modo('Dis'); selecionar(null); $('hd').disabled = $('sM').disabled = $('sF').disabled = true;
   tratosDe = ''; for (const b of blocos.splice(0)) { cena.remove(b); b.geometry.dispose(); } prontos.clear(); for (const x of unicas) { x.caixa = x.P = null; } redesenhar();
-  est.vidro.clear(); est.vidroTudo = false; volta.length = 0; est.fora.clear(); est.iso = null; pilha.length = 0; botoesPilha(); ajustarSexo(s); sistemas(); pintar();
+  est.vidro.clear(); est.vidroTudo = false; volta.length = 0; est.fora.clear(); est.iso = est.so = null; semCorte(); pilha.length = 0; botoesPilha(); ajustarSexo(s); sistemas(); pintar();
   try { irPara('Corpo'); await tudo(qual, false); guarda.por('atlas-sexo', s); if (est.modo === 'Cor') cortar(); }
   catch (e) { console.error(e); for (const b of blocos.splice(0)) { cena.remove(b); b.geometry.dispose(); } prontos.clear(); ajustarSexo(antes); avisar('Não foi possível abrir este corpo. Recarregue a página.', 8000); throw Error('Não foi possível abrir este corpo. Recarregue a página.'); }
   finally { trocando = false; $('hd').disabled = $('sM').disabled = $('sF').disabled = false; }
@@ -464,17 +493,19 @@ async function tudo(q, primeira) {
   if (est.trat.size || est.modo === 'Tra') await carregarTratos(); avisar(''); if (cir) prepararMao(); expandir();
 }
 try {
+  // quem hospeda o atlas pode pedir conta antes de abrir: o módulo fica fora deste projeto
+  const porta = document.querySelector('meta[name=acesso]')?.content, entrada = porta ? await import(porta) : null; await entrada?.liberar();
   dados = await fetch('dados/estruturas.json').then(r => { if (!r.ok) throw Error('dados ' + r.status); return r.json(); });
   for (const e of dados.estruturas) { e.busca = norm([e.pt, e.la, e.en, ...(e.sin || [])].filter(Boolean).join(' ')); E.set(e.id, e); if (e.pai) { if (!filhos.has(e.pai)) filhos.set(e.pai, []); filhos.get(e.pai).push(e.id); } }
   dados.malhas.forEach(([no, id, lado, , sx], i) => { const un = { i, no, e: E.get(id), lado, sexo: sx }; unicas.push(un); porNo.set(no, un); if (!donas.has(id)) donas.set(id, []); donas.get(id).push(un); });
   for (const t of dados.tratamentos) { TRAT.set(t.id, t); let o = [...$('tSel').children].find(x => x.label === t.grupo); if (!o) { o = document.createElement('optgroup'); o.label = t.grupo; $('tSel').append(o); } const p = add(o, 'option', t.nome); p.value = t.id; }
-  ajustarSexo(guarda.ler('atlas-sexo') === 'F' ? 'F' : 'M');
+  conj = montarConjuntos(E, norm); ajustarSexo(guarda.ler('atlas-sexo') === 'F' ? 'F' : 'M'); busca = iniciarLista({ E, conj, est, norm, nomeDe, outroNome, tem, verSo, voltarCorpo, folha, aoAbrir, sexo: () => sexo });
   tA = textura(unicas.length * 2); tB = textura(unicas.length); tC = textura(unicas.length); u.uA.value = tA; u.uB.value = tB; u.uC3.value = tC;
   qual = guarda.ler('atlas-qualidade') || (matchMedia('(pointer:coarse)').matches || (navigator.deviceMemory || 8) < 8 ? 'leve' : 'alta'); $('hd').checked = qual === 'alta';
   $('hd').onchange = async () => { qual = $('hd').checked ? 'alta' : 'leve'; guarda.por('atlas-qualidade', qual); $('hd').disabled = true; try { await tudo(qual, false); } catch { avisar('Não foi possível trocar a qualidade. Recarregue a página.', 8000); } $('hd').disabled = false; };
   cam.position.set(.3, 1, 5); tamanho(); sistemas(); $('hd').disabled = true;
-  window.__app = { livre, garantirVisivel, folha, aoAlcance, centrar, transparecer, girar, est, selecionar, modo, irPasso, irPara, pintar, cortar, expandir, tocar, verCorte, estado, aplicar, trocarSexo, colocar, blocos, unicas, prontos, gl, cena, cam, orb, $, fim() { if (voo) { cam.position.copy(voo.p1); orb.target.copy(voo.a1); voo = null; } medir(); desvio.x = desvio.ax; desvio.y = desvio.ay; desviar(); orb.update(); for (let k = 0; k < 60; k++) animarJanelas(.05); alcance(); gl.render(cena, cam); rotular(); } };
+  window.__app = { verSo, voltarCorpo, conj, selecao, caixaDe, livre, garantirVisivel, folha, aoAlcance, centrar, transparecer, girar, est, selecionar, modo, irPasso, irPara, pintar, cortar, expandir, tocar, verCorte, estado, aplicar, trocarSexo, colocar, blocos, unicas, prontos, gl, cena, cam, orb, $, fim() { if (voo) { cam.position.copy(voo.p1); orb.target.copy(voo.a1); voo = null; } medir(); desvio.x = desvio.ax; desvio.y = desvio.ay; desviar(); orb.update(); for (let k = 0; k < 60; k++) animarJanelas(.05); alcance(); gl.render(cena, cam); rotular(); } };
   await tudo(qual, true); $('hd').disabled = false;
-  iniciarCorpos({ est, estado, aplicar, get sexo() { return sexo; }, nome: id => E.get(id)?.pt || '', folha });
+  iniciarCorpos({ est, estado, aplicar, get sexo() { return sexo; }, nome: id => E.get(id)?.pt || '', folha, assinar: entrada?.assinar });
   ({ notaDe, aoSelecionar } = iniciarFerramentas({ est, E, unicas, gl, cena, cam, tela, guarda, avisar, folha, aoAbrir, ficha, pintar, selecionar, redesenhar, aoAlcance, pecas, nomeDe, outroNome, garantirVisivel, por(f) { prova = f; document.body.classList.toggle('prova', !!f); ficha(); } }));
 } catch (err) { console.error(err); const m = 'Não foi possível abrir o modelo 3D. Recarregue a página ou tente em outro navegador.'; if ($('carga')) { $('cMsg').textContent = m; $('cBar').hidden = true; } else { avisar(m, 0); } }

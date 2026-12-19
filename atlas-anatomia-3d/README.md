@@ -20,6 +20,7 @@
 | | |
 |---|---|
 | **Dissecar** | Desça da pele ao osso, uma camada por vez, ou oculte peça por peça. Há desfazer e refazer. |
+| **Ver só uma estrutura** | Escolha em uma lista o coração, um músculo, um osso ou um nervo. Só ele fica na tela, e dá para girar, cortar e expandir. |
 | **Isolar, destacar e deixar transparente** | Em uma estrutura ou em várias ao mesmo tempo. |
 | **Saber mais** | Nome em português, latim ou inglês, função, origem, inserção e nervos. A ficha nunca cobre a estrutura. |
 | **Cortar e expandir** | Passe um plano de corte pelo corpo ou afaste as peças. |
@@ -81,7 +82,7 @@ flowchart LR
 
 | Pasta | O que tem |
 |---|---|
-| `site/` | O atlas pronto para abrir: `index.html`, modelos, dados e o código (`app.js`, `ferramentas.js`, `corpos.js`, `icones.js`) |
+| `site/` | O atlas pronto para abrir: `index.html`, modelos, dados e o código (`app.js`, `lista.js`, `ferramentas.js`, `corpos.js`, `icones.js`) |
 | `site/modelo/leve` e `f-leve` | Modelos para celular, masculino e feminino, cerca de 8 MB cada |
 | `site/modelo/alta` e `f-alta` | Modelos para PC, cerca de 15 MB cada |
 | `banco/` | Esquema e dados do PostgreSQL |
