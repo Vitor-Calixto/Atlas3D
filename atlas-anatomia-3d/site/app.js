@@ -69,26 +69,38 @@ function material(fantasma) {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .52, metalness: 0, side: THREE.DoubleSide, transparent: fantasma, depthWrite: !fantasma });
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, u);
-    const FV = `flat varying vec4 vS;flat varying vec4 vEx;flat varying float vI;varying vec3 vW;varying vec3 vP;`;
+    const FV = `flat varying vec4 vS;flat varying vec4 vEx;flat varying float vI;varying vec3 vW;varying vec3 vP;varying vec4 vF;`;
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
-attribute float sid;uniform highp sampler2D uA,uB,uC3;uniform float uExp;${FV}
+attribute float sid;attribute vec4 fib;uniform highp sampler2D uA,uB,uC3;uniform float uExp;${FV}
 ivec2 em(int i){return ivec2(i%${LARG},i/${LARG});}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
 int si=int(sid+.5);int ii=si*2+(modelMatrix[0][0]<0.?1:0);vI=float(ii);vS=texelFetch(uA,em(ii),0);vEx=texelFetch(uC3,em(si),0);vec4 de=texelFetch(uB,em(si),0);
-vP=position;vW=(modelMatrix*vec4(position,1.)).xyz;transformed+=de.xyz*de.w*uExp;`)
+vF=fib*vec4(.4,.4,.02,.8);vP=position;vW=(modelMatrix*vec4(position,1.)).xyz;transformed+=de.xyz*de.w*uExp;`)
       .replace('#include <fog_vertex>', `#include <fog_vertex>
 if(${fantasma ? 'vS.r<1.5' : 'abs(vS.r-1.)>.5'})gl_Position=vec4(2.,2.,2.,1.);`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-${FV}uniform vec3 uC,uU,uV;uniform vec2 uAmp;uniform float uTampa,uPick,uJL;float borda=1.;float alt=0.;
+${FV}uniform vec3 uC,uU,uV;uniform vec2 uAmp;uniform float uTampa,uPick,uJL;float borda=1.;float alt=0.,brilho=0.;vec2 incl=vec2(0.);
 float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}`)
+float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+vec3 h2(vec2 p){vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.xxy+q.yzz)*q.zyx);}
+vec4 feixe(vec2 x){vec2 n=floor(x),f=x-n,p=vec2(9.),r=p;float a=99.,b=99.,k=0.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(i,j);vec3 o=h2(n+g);g+=.15+.7*o.xy-f;float d=dot(g,g);if(d<a){b=a;r=p;a=d;p=g;k=o.z;}else if(d<b){b=d;r=g;}}a=sqrt(a);b=sqrt(b);return vec4(b-a,k,p/max(a,.001)-r/b);} // folga até o feixe vizinho, número do feixe e para que lado a folga cresce`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-if(vEx.a<-.5)roughnessFactor=.3;`)
+if(vEx.a<-.5)roughnessFactor=.3;else if(brilho>0.)roughnessFactor=brilho;`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
 if(vEx.a>-.5&&vW.y<(vW.x<0.?uAmp.x:uAmp.y))discard;
 if(vS.a>0.){vec3 d=vW-uC;float t=dot(d,uU)/uJL;if(abs(t)<1.&&length(d)<.06){borda=abs(dot(d,uV))-vS.a*sqrt(1.-t*t);if(borda<0.)discard;}}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
-if(vEx.a>0.){vec3 a=vEx.xyz,e=normalize(abs(a.y)<.9?cross(a,vec3(0,1,0)):cross(a,vec3(1,0,0))),g=cross(a,e);
+if(vEx.a>.9){ // músculo: vF.xy é constante ao longo de cada fibra, vF.z é a distância até o tendão e vF.w a posição na fibra
+float px=length(fwidth(vF.xy));vec2 q=vF.xy+.0007*(vec2(n3(vP*70.),n3(vP*70.+9.))-.5);
+float v1=1.-smoothstep(.2,.7,px/.0026),v2=1.-smoothstep(.18,.6,px/.00075),v0=1.-smoothstep(.3,1.,px/.007);
+vec4 f1=v1>0.?feixe(q/.0026):vec4(.5,.5,0.,0.),f2=v2>0.?feixe(q/.00075+f1.y*9.):vec4(.5,.5,0.,0.);float g0=n3(vec3(q/.0055,vF.w*9.));
+float c1=clamp(f1.x/.5,0.,1.),c2=clamp(f2.x/.55,0.,1.),r1=mix(.8,c1*c1*(3.-2.*c1),v1),r2=mix(.75,c2*c2*(3.-2.*c2),v2),id1=mix(.5,f1.y,v1),id2=mix(.5,f2.y,v2),veio=n3(vec3(q/.0011,vF.w*28.));veio=mix(.4,veio*veio,v1);
+float m=vColor.b>vColor.r?-1.:smoothstep(-.0011,.0011,vF.z+(id1-.5)*.0034+(id2-.5)*.0014);
+vec3 car=vec3(.39,.078,.05)*mix(.5,1.1,r1)*mix(.72,1.07,r2)*(.8+.4*id1)*(.9+.2*id2);car=mix(car,vec3(.66,.3,.22),.3*veio*r1);car*=mix(1.,.62+.76*g0,v0);
+vec3 ten=vColor.b>vColor.r?vColor.rgb:vec3(.77,.686,.525)*mix(.74,1.04,r2)*(.9+.2*id2)*(.94+.12*id1);
+diffuseColor.rgb=mix(ten,car,max(m,0.))*(.88+.24*n3(vP*vec3(70.,35.,70.)));
+m=max(m,0.);vec2 gq=f1.zw*5.*c1*(1.-c1)*v1*mix(.03,.16,m)+f2.zw*5.*c2*(1.-c2)*v2*.11;incl=vec2(dot(gq,dFdx(vF.xy)),dot(gq,dFdy(vF.xy)));brilho=mix(.36,mix(.6,.42,r1),m);}
+else if(vEx.a>0.){vec3 a=vEx.xyz,e=normalize(abs(a.y)<.9?cross(a,vec3(0,1,0)):cross(a,vec3(1,0,0))),g=cross(a,e);
 vec3 q=vec3(dot(vP,e)*1100.+6.*n3(vP*60.),dot(vP,g)*1100.,dot(vP,a)*45.);float perto=1./(1.+pow(length(fwidth(q.xy)),2.));
 float s=n3(q)*.65+n3(q*vec3(2.3,2.3,1.5))*.35,carne=clamp((vColor.r-vColor.g)/max(vColor.r,.01)*1.2,.25,1.);
 diffuseColor.rgb*=mix(1.,mix(.55,1.4,s),perto*vEx.a*carne);diffuseColor.rgb*=.86+.28*n3(vP*vec3(70.,35.,70.));alt=s*perto*vEx.a*carne*.00022;}
@@ -96,7 +108,7 @@ else if(vEx.a>-.5)diffuseColor.rgb*=.9+.2*n3(vP*90.);
 float rel=vColor.a*2.-1.;if(vEx.a>-.5)diffuseColor.rgb*=rel>0.?1.-.62*min(rel*1.5,1.):1.-.2*rel;
 if(borda<.0022)diffuseColor.rgb=mix(vec3(.45,.03,.03),diffuseColor.rgb,smoothstep(.0004,.0022,borda));`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-if(vEx.a>0.){vec3 sx=dFdx(vViewPosition),sy=dFdy(vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);normal=normalize(abs(dt)*normal+sign(dt)*(dFdx(alt)*r1+dFdy(alt)*r2));}`)
+if(vEx.a>0.){vec3 sx=dFdx(vViewPosition),sy=dFdy(vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);normal=normalize(abs(dt)*normal+sign(dt)*((dFdx(alt)+incl.x)*r1+(dFdy(alt)+incl.y)*r2));}`)
       .replace('#include <opaque_fragment>', `
 float rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),2.);vec3 sc=vS.b<.5?vec3(1.,.55,0.):vec3(.02,.75,.4);
 outgoingLight=mix(outgoingLight,sc*(.35+.65*dot(outgoingLight,vec3(.6))+rim),min(vS.g*(.42+.5*rim),.9));
@@ -142,14 +154,15 @@ async function carregar(g, q, aoAndar, vale = () => true) {
     if (un.e.sis === 'osso') for (let i = 0; i < n; i++) { C[i * 4] *= .74; C[i * 4 + 1] *= .77; C[i * 4 + 2] *= .88; } else if (un.e.sis === 'musculo') for (let i = 0; i < n; i++) { const k = Math.max(0, C[i * 4] - C[i * 4 + 1] * 1.6); if (k > 8) { C[i * 4] = Math.min(255, C[i * 4] * 1.02); C[i * 4 + 1] = C[i * 4 + 1] * 1.5 + k * .075; C[i * 4 + 2] = C[i * 4 + 2] * 1.3 + k * .05; } }
     un.caixa = cx; un.P = P; const c = cx.getCenter(V(0, 0, 0)), chave = un.e.sis + regiao(c) + (un.lado === 'P');
     const d = radial(c), i = un.i; un.centro = c.clone(); un.abre = [d.x, d.y, d.z, .04 + .026 * (8 - un.e.cam)]; tB.image.data.set(un.abre, i * 4);
-    const ex = un.e.sis === 'musculo' || un.e.sis === 'coracao' ? eixoPrincipal(P) : V(0, 1, 0); tC.image.data.set([ex.x, ex.y, ex.z, un.e.sis === 'musculo' ? 1 : un.e.sis === 'coracao' ? .6 : un.e.sis === 'fascia' && !/omentum|pleura/.test(un.e.id) ? .35 : un.e.sis === 'tratamento' ? -1 : 0], i * 4);
+    const ex = un.e.sis === 'musculo' || un.e.sis === 'coracao' ? eixoPrincipal(P) : V(0, 1, 0); tC.image.data.set([ex.x, ex.y, ex.z, un.e.sis === 'musculo' ? (A._fibra ? 1 : .85) : un.e.sis === 'coracao' ? .6 : un.e.sis === 'fascia' && !/omentum|pleura/.test(un.e.id) ? .35 : un.e.sis === 'tratamento' ? -1 : 0], i * 4);
     if (un.e.sis === 'fascia' && tC.image.data[i * 4 + 3]) { const f = eixoPrincipal(P); tC.image.data.set([f.x, f.y, f.z], i * 4); }
-    if (!lotes.has(chave)) lotes.set(chave, []); lotes.get(chave).push({ un, P, N, C, I: o.geometry.index.array, n }); o.geometry.dispose();
+    if (!lotes.has(chave)) lotes.set(chave, []); const F = A._fibra, X = F && new Int16Array(n * 4); if (X) for (let i = 0; i < n; i++) { X[i * 4] = F.getX(i) * 32767; X[i * 4 + 1] = F.getY(i) * 32767; X[i * 4 + 2] = F.getZ(i) * 32767; X[i * 4 + 3] = F.getW(i) * 32767; }
+    lotes.get(chave).push({ un, P, N, C, X, I: o.geometry.index.array, n }); o.geometry.dispose();
   });
   for (const [chave, L] of lotes) {
-    const nv = L.reduce((a, l) => a + l.n, 0), ni = L.reduce((a, l) => a + l.I.length, 0), P = new Float32Array(nv * 3), N = new Int8Array(nv * 4), C = new Uint8Array(nv * 4), S = new Float32Array(nv), I = new Uint32Array(ni); let a = 0, b = 0; const cx = new THREE.Box3();
-    for (const l of L) { P.set(l.P, a * 3); N.set(l.N, a * 4); C.set(l.C, a * 4); S.fill(l.un.i, a, a + l.n); for (let k = 0; k < l.I.length; k++) I[b + k] = l.I[k] + a; l.un.P = P.subarray(a * 3, (a + l.n) * 3); a += l.n; b += l.I.length; cx.union(l.un.caixa); }
-    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(N, 4, true)); geo.setAttribute('color', new THREE.BufferAttribute(C, 4, true)); geo.setAttribute('sid', new THREE.BufferAttribute(S, 1)); geo.setIndex(new THREE.BufferAttribute(I, 1));
+    const nv = L.reduce((a, l) => a + l.n, 0), ni = L.reduce((a, l) => a + l.I.length, 0), P = new Float32Array(nv * 3), N = new Int8Array(nv * 4), C = new Uint8Array(nv * 4), S = new Float32Array(nv), X = L[0].X && new Int16Array(nv * 4), I = new Uint32Array(ni); let a = 0, b = 0; const cx = new THREE.Box3();
+    for (const l of L) { P.set(l.P, a * 3); N.set(l.N, a * 4); C.set(l.C, a * 4); if (X && l.X) X.set(l.X, a * 4); S.fill(l.un.i, a, a + l.n); for (let k = 0; k < l.I.length; k++) I[b + k] = l.I[k] + a; l.un.P = P.subarray(a * 3, (a + l.n) * 3); a += l.n; b += l.I.length; cx.union(l.un.caixa); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(N, 4, true)); geo.setAttribute('color', new THREE.BufferAttribute(C, 4, true)); geo.setAttribute('sid', new THREE.BufferAttribute(S, 1)); if (X) geo.setAttribute('fib', new THREE.BufferAttribute(X, 4, true)); geo.setIndex(new THREE.BufferAttribute(I, 1));
     geo.boundingBox = cx.clone(); geo.boundingSphere = cx.getBoundingSphere(new THREE.Sphere()); const raio0 = geo.boundingSphere.radius;
     for (const esp of chave.endsWith('true') ? [1, -1] : [1]) for (const f of [false, true]) { const m = new THREE.Mesh(geo, f ? fantasma : opaco); m.scale.x = esp; m.renderOrder = f ? 2 : 0; m.userData = { g, f, ids: L.map(l => l.un.i * 2 + (esp < 0 ? 1 : 0)), raio0 }; m.visible = false; m.updateMatrixWorld(); cena.add(m); blocos.push(m); }
   }

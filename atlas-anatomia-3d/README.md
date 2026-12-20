@@ -86,9 +86,10 @@ flowchart LR
 | Pasta | O que tem |
 |---|---|
 | `site/` | O atlas pronto para abrir: `index.html`, modelos, dados e o código (`app.js`, `inicio.js`, `lista.js`, `ferramentas.js`, `corpos.js`, `icones.js`) |
-| `site/modelo/leve` e `f-leve` | Modelos para celular, masculino e feminino, cerca de 8 MB cada |
-| `site/modelo/alta` e `f-alta` | Modelos para PC, cerca de 15 MB cada |
+| `site/modelo/leve` e `f-leve` | Modelos para celular, masculino e feminino, cerca de 9 MB cada |
+| `site/modelo/alta` e `f-alta` | Modelos para PC, cerca de 16 MB cada |
 | `site/img` | Imagens dos cartões, geradas do próprio modelo por `ferramentas/imagens.py` |
+| `ferramentas/fibras` | Calcula o caminho das fibras de cada músculo e grava nos modelos. Só é preciso rodar se os modelos de músculos mudarem: `npm i @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer`, depois `node 1_ler.mjs`, `python 2_fibras.py leve alta f-leve f-alta` e `node 3_gravar.mjs leve alta f-leve f-alta` |
 | `banco/` | Esquema e dados do PostgreSQL |
 | `ferramentas/` | Scripts que geraram os modelos e os textos em português |
 
